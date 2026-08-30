@@ -1,4 +1,6 @@
 import React from "react";
+import Link from "next/link";
+
 import {
   ArrowUpRight,
   Mail,
@@ -12,74 +14,88 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa";
 
+import { siteConfig } from "@/data/site";
+import { featuredProducts } from "@/data/products";
+
 const Footer = () => {
   const quickLinks = [
-    "Home",
-    "About Us",
-    "Products",
-    "Projects",
-    "Maintenance",
-    "Contact",
-  ];
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Products", href: "/products" },
+  { label: "Projects", href: "/projects" },
+  { label: "Maintenance", href: "/maintenance" },
+  { label: "Contact", href: "/contact" },
+];
 
   const services = [
-    "Passenger Elevators",
-    "Home Elevators",
-    "Hospital Elevators",
-    "Goods Elevators",
-    "MRL Elevators",
-    "Maintenance & Support",
-  ];
+  ...featuredProducts.slice(0, 5).map((product) => ({
+    label: product.title,
+    href: `/products/${product.slug}`,
+  })),
+  {
+    label: "Maintenance & Support",
+    href: "/maintenance",
+  },
+];
 
   return (
     <footer className="bg-[#1d3354] text-white">
-      <div className="mx-auto max-w-7xl px-6 pt-20 pb-12">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
 
         {/* Main Footer */}
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr]">
+        <div className="grid gap-0 md:grid-cols-2 md:gap-x-12 md:gap-y-14 lg:gap-x-10 xl:grid-cols-[1.4fr_0.8fr_1fr_1.2fr] xl:gap-x-12">
 
           {/* Company Info */}
-          <div>
-            <a
-              href="#"
+          <div className="border-b border-white/10 pb-10 md:border-b-0 md:pb-0">
+            <Link
+              href="/"
               className="inline-block text-3xl font-bold tracking-tight"
             >
               DEV<span className="text-red-500">ELEVATOR</span>
-            </a>
+            </Link>
 
-            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-300">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300 sm:mt-6">
               Delivering reliable, safe and modern vertical mobility solutions
               for residential, commercial, healthcare and industrial spaces.
             </p>
 
             {/* Social Links */}
-            <div className="mt-7 flex items-center gap-3">
+            <div className="mt-7 flex items-center gap-3 sm:gap-4">
               <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:bg-red-600 hover:border-red-600"
+                  href={siteConfig.socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="flex h-11 w-11 items-center justify-center border border-white/20 text-white transition duration-300 hover:border-primary-red hover:bg-primary-red"
                 >
-                <FaFacebookF size={16} />
+                  <FaFacebookF size={16} />
                 </a>
 
                 <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:bg-red-600 hover:border-red-600"
+                  href={siteConfig.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:border-primary-red hover:bg-primary-red"
                 >
-                <FaInstagram size={17} />
+                  <FaInstagram size={17} />
                 </a>
 
                 <a
-                href="#"
-                className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:bg-red-600 hover:border-red-600"
+                  href={siteConfig.socialLinks.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:border-primary-red hover:bg-primary-red"
                 >
-                <FaLinkedinIn size={16} />
+                  <FaLinkedinIn size={16} />
                 </a>
             </div>
           </div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-bold">
+          <div className="border-b border-white/10 py-10 md:border-b-0 md:py-0">
+            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
               Quick Links
             </h3>
 
@@ -87,26 +103,26 @@ const Footer = () => {
 
             <ul className="mt-6 space-y-3">
               {quickLinks.map((link) => (
-                <li key={link}>
-                  <a
-                    href="#"
-                    className="group flex items-center gap-2 text-sm text-slate-300 transition hover:text-white"
-                  >
-                    <ArrowUpRight
-                      size={15}
-                      className="text-red-500 transition group-hover:translate-x-1 group-hover:-translate-y-1"
-                    />
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="group flex w-fit items-center gap-2 py-1 text-sm text-slate-300 transition hover:text-white"
+                >
+                  <ArrowUpRight
+                    size={15}
+                    className="text-red-500 transition group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
 
-                    {link}
-                  </a>
-                </li>
-              ))}
+                  {link.label}
+                </Link>
+              </li>
+            ))}
             </ul>
           </div>
 
           {/* Services */}
-          <div>
-            <h3 className="text-lg font-bold">
+          <div className="border-b border-white/10 py-10 md:border-b-0 md:py-0">
+            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
               Our Services
             </h3>
 
@@ -114,32 +130,32 @@ const Footer = () => {
 
             <ul className="mt-6 space-y-3">
               {services.map((service) => (
-                <li key={service}>
-                  <a
-                    href="#"
-                    className="group flex items-center gap-2 text-sm text-slate-300 transition hover:text-white"
+                <li key={service.href}>
+                  <Link
+                    href={service.href}
+                    className="group flex w-fit items-center gap-2 py-1 text-sm text-slate-300 transition hover:text-white"
                   >
                     <ArrowUpRight
                       size={15}
                       className="text-red-500 transition group-hover:translate-x-1 group-hover:-translate-y-1"
                     />
 
-                    {service}
-                  </a>
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Contact Information */}
-          <div>
-            <h3 className="text-lg font-bold">
+          <div className="pt-10 md:pt-0">
+            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
               Contact Us
             </h3>
 
             <div className="mt-6 h-px w-10 bg-red-500" />
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-6 space-y-6">
 
               {/* Phone */}
               <div className="flex gap-3">
@@ -153,9 +169,12 @@ const Footer = () => {
                     Call Us
                   </p>
 
-                  <p className="mt-1 text-sm text-slate-300">
-                    +91 XXXXX XXXXX
-                  </p>
+                  <a
+                    href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+                    className="mt-1 inline-block text-sm text-slate-300 transition hover:text-white"
+                  >
+                    {siteConfig.phone}
+                  </a>
                 </div>
               </div>
 
@@ -171,9 +190,12 @@ const Footer = () => {
                     Email Us
                   </p>
 
-                  <p className="mt-1 text-sm text-slate-300">
-                    info@develevator.com
-                  </p>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="mt-1 inline-block text-sm text-slate-300 transition hover:text-white"
+                  >
+                    {siteConfig.email}
+                  </a>
                 </div>
               </div>
 
@@ -189,11 +211,14 @@ const Footer = () => {
                     Visit Us
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-slate-300">
-                    Your Office Address,
-                    <br />
-                    City, State, India
-                  </p>
+                    <a
+                      href={siteConfig.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 block text-sm leading-6 text-slate-300 transition hover:text-white"
+                    >
+                      {siteConfig.address}
+                    </a>
                 </div>
               </div>
 
@@ -203,29 +228,35 @@ const Footer = () => {
         </div>
 
         {/* Divider */}
-        <div className="my-12 border-t border-white/10" />
+        <div className="my-10 border-t border-white/10 sm:my-12" />
 
         {/* Bottom Footer */}
-        <div className="flex flex-col gap-5 text-sm text-slate-400 md:flex-row md:items-center md:justify-between">
-
-          <p>
-            © {new Date().getFullYear()} Dev Elevator. All rights reserved.
+        <div className="flex flex-col gap-6 text-sm text-slate-400 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          
+          <p className="leading-6">
+            © {new Date().getFullYear()}{" "}
+            <span className="font-medium text-slate-300">
+              DEV ELEVATOR
+            </span>
+            . All rights reserved.
           </p>
 
-          <div className="flex flex-wrap gap-6">
-            <a
-              href="#"
-              className="transition hover:text-white"
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/privacy-policy"
+              className="transition duration-300 hover:text-white"
             >
               Privacy Policy
-            </a>
+            </Link>
 
-            <a
-              href="#"
-              className="transition hover:text-white"
+            <span className="hidden h-4 w-px bg-white/20 sm:block" />
+
+            <Link
+              href="/terms"
+              className="transition duration-300 hover:text-white"
             >
               Terms & Conditions
-            </a>
+            </Link>
           </div>
 
         </div>

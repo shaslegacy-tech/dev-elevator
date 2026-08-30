@@ -90,13 +90,25 @@ img {
 } */
 
 .container-custom {
-  width: min(100% - 3rem, 1400px);
+  width: min(100% - 2.5rem, 1280px);
   margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    width: min(100% - 3rem, 1280px);
+  }
 }
 
 @media (min-width: 768px) {
   .container-custom {
-    width: min(100% - 5rem, 1400px);
+    width: min(100% - 4rem, 1280px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    width: min(100% - 5rem, 1280px);
   }
 }
 .section-padding {
