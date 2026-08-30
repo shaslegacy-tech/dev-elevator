@@ -189,8 +189,8 @@ export default function Header() {
         <div
           className={`container-custom flex items-center gap-5 transition-[height] duration-500 ease-in-out ${
             scrolled
-              ? "h-[68px] md:h-[72px] xl:h-[76px]"
-              : "h-[72px] md:h-[82px] xl:h-[92px]"
+              ? "h-[72px] md:h-[76px] xl:h-[82px]"
+              : "h-[78px] md:h-[88px] xl:h-[100px]"
           }`}
         >
           {/* Logo */}
