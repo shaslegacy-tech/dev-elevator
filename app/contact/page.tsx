@@ -64,6 +64,7 @@ export default function ContactPage() {
     });
 
     const [submitted, setSubmitted] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (
         event: React.ChangeEvent<
@@ -78,12 +79,43 @@ export default function ContactPage() {
         }));
     };
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (
+        event: React.FormEvent<HTMLFormElement>
+    ) => {
         event.preventDefault();
 
-        console.log("Contact enquiry:", formData);
+        setIsSubmitting(true);
 
-        setSubmitted(true);
+        try {
+            const enquiryData = {
+                ...formData,
+                source: "Contact Form",
+            };
+
+            const response = await fetch(
+                "https://script.google.com/macros/s/AKfycbyNxI4cCkoX0ljUBL7xlGPxHjMI_a31bC9-PutJ6tGWOgtijwsjkEZP9TKev37XrOsHNg/exec",
+                {
+                    method: "POST",
+                    body: JSON.stringify(enquiryData),
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Failed to submit enquiry");
+            }
+
+            console.log("Contact enquiry saved:", formData);
+
+            setSubmitted(true);
+        } catch (error) {
+            console.error("Enquiry submission error:", error);
+
+            alert(
+                "Something went wrong while sending your enquiry. Please try again."
+            );
+        } finally {
+            setIsSubmitting(false);
+        }
     };
   return (
     <main>
@@ -531,11 +563,12 @@ export default function ContactPage() {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.15em] text-white transition hover:bg-red-700 sm:w-auto"
+                        disabled={isSubmitting}
+                        className="inline-flex w-full items-center justify-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.15em] text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
-                        SEND ENQUIRY
+                        {isSubmitting ? "SENDING..." : "SEND ENQUIRY"}
 
-                        <Send size={18} />
+                        {!isSubmitting && <Send size={18} />}
                     </button>
                     </form>
                 </>
