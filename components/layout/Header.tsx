@@ -28,7 +28,7 @@ const navLinks = [
   { label: "HOME", href: "/" },
   { label: "ABOUT US", href: "/about" },
   { label: "PRODUCTS", href: "/products", dropdown: true },
-  { label: "SPARES & COMPONENTS", href: "/spares" },
+  { label: "SPARES & COMPONENTS", href: "/spares-components" },
   { label: "MAINTENANCE", href: "/maintenance" },
   { label: "PROJECTS", href: "/projects" },
   { label: "CONTACT US", href: "/contact" },
