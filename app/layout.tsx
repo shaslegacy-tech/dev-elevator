@@ -5,6 +5,7 @@ import "./globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import ScrollToTop from "@/components/shared/ScrollToTop";
+import FloatingWhatsApp from "@/components/shared/FloatingWhatsApp";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
 
         <Footer />
-
+        <FloatingWhatsApp />
         <ScrollToTop />
       </body>
     </html>
