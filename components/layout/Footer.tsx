@@ -44,7 +44,7 @@ const Footer = () => {
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
 
         {/* Main Footer */}
-        <div className="grid gap-0 md:grid-cols-2 md:gap-x-12 md:gap-y-14 lg:gap-x-10 xl:grid-cols-[1.4fr_0.8fr_1fr_1.2fr] xl:gap-x-12">
+        <div className="grid gap-y-12 md:grid-cols-2 md:gap-x-16 md:gap-y-14 xl:grid-cols-[1.45fr_0.8fr_1fr_1.25fr] xl:gap-x-14">
 
           {/* Company Info */}
           <div className="border-b border-white/10 pb-10 md:border-b-0 md:pb-0">
@@ -92,48 +92,58 @@ const Footer = () => {
             </p>
 
             {/* Social Links */}
-            <div className="mt-7 flex items-center gap-3 sm:gap-4">
-              <a
-                  href={siteConfig.socialLinks.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  className="flex h-11 w-11 items-center justify-center border border-white/20 text-white transition duration-300 hover:border-primary-red hover:bg-primary-red"
-                >
-                  <FaFacebookF size={16} />
-                </a>
+            {/* Social Links */}
+<div className="mt-8 flex items-center gap-3">
+  <a
+    href={siteConfig.socialLinks.facebook}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+    className="group flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-primary-red hover:bg-primary-red hover:text-white hover:shadow-lg hover:shadow-red-500/20"
+  >
+    <FaFacebookF
+      size={16}
+      className="transition-transform duration-300 group-hover:scale-110"
+    />
+  </a>
 
-                <a
-                  href={siteConfig.socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:border-primary-red hover:bg-primary-red"
-                >
-                  <FaInstagram size={17} />
-                </a>
+  <a
+    href={siteConfig.socialLinks.instagram}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    className="group flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-primary-red hover:bg-primary-red hover:text-white hover:shadow-lg hover:shadow-red-500/20"
+  >
+    <FaInstagram
+      size={18}
+      className="transition-transform duration-300 group-hover:scale-110"
+    />
+  </a>
 
-                <a
-                  href={siteConfig.socialLinks.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition hover:border-primary-red hover:bg-primary-red"
-                >
-                  <FaLinkedinIn size={16} />
-                </a>
-            </div>
+  <a
+    href={siteConfig.socialLinks.linkedin}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    className="group flex h-11 w-11 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-slate-300 transition-all duration-300 hover:-translate-y-1 hover:border-primary-red hover:bg-primary-red hover:text-white hover:shadow-lg hover:shadow-red-500/20"
+  >
+    <FaLinkedinIn
+      size={17}
+      className="transition-transform duration-300 group-hover:scale-110"
+    />
+  </a>
+</div>
           </div>
 
           {/* Quick Links */}
           <div className="border-b border-white/10 py-10 md:border-b-0 md:py-0">
-            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
+            <h3 className="text-[17px] font-bold tracking-[0.03em] text-white">
               Quick Links
             </h3>
 
-            <div className="mt-6 h-px w-10 bg-red-500" />
+            <div className="mt-5 h-[2px] w-11 bg-gradient-to-r from-primary-red to-primary-red/40" />
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-7 space-y-2.5">
               {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -154,13 +164,13 @@ const Footer = () => {
 
           {/* Services */}
           <div className="border-b border-white/10 py-10 md:border-b-0 md:py-0">
-            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
+            <h3 className="text-[17px] font-bold tracking-[0.03em] text-white">
               Our Services
             </h3>
 
-            <div className="mt-6 h-px w-10 bg-red-500" />
+            <div className="mt-5 h-[2px] w-11 bg-gradient-to-r from-primary-red to-primary-red/40" />
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-7 space-y-2.5">
               {services.map((service) => (
                 <li key={service.href}>
                   <Link
@@ -181,13 +191,13 @@ const Footer = () => {
 
           {/* Contact Information */}
           <div className="pt-10 md:pt-0">
-            <h3 className="text-base font-bold tracking-wide text-white sm:text-lg">
+            <h3 className="text-[17px] font-bold tracking-[0.03em] text-white">
               Contact Us
             </h3>
 
-            <div className="mt-6 h-px w-10 bg-red-500" />
+            <div className="mt-5 h-[2px] w-11 bg-gradient-to-r from-primary-red to-primary-red/40" />
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-7 space-y-5">
 
               {/* Phone */}
               <div className="flex gap-3">
