@@ -19,12 +19,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dev Elevator | Move Safely, Reach Easily",
-    template: "%s | Dev Elevator",
+    default: "Dev Elevators | Move Safely, Reach Easily",
+    template: "%s | Dev Elevators",
   },
 
   description:
-    "Dev Elevator provides modern, safe and reliable elevator solutions for residential, commercial and industrial buildings.",
+    "Dev Elevators provides modern, safe and reliable elevator solutions for residential, commercial and industrial buildings.",
 
   keywords: [
     "Elevator",

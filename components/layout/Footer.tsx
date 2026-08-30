@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import {
   ArrowUpRight,
@@ -48,11 +49,42 @@ const Footer = () => {
           {/* Company Info */}
           <div className="border-b border-white/10 pb-10 md:border-b-0 md:pb-0">
             <Link
-              href="/"
-              className="inline-block text-3xl font-bold tracking-tight"
-            >
-              DEV<span className="text-red-500">ELEVATOR</span>
-            </Link>
+  href="/"
+  aria-label="Dev Elevator Home"
+  className="group inline-flex items-center gap-4"
+>
+  {/* Premium Logo Icon */}
+  <div className="flex h-[82px] w-[78px] shrink-0 items-center justify-center">
+    <Image
+      src="/images/logo/dev-elevator-footer-icon.png"
+      alt="Dev Elevator"
+      width={78}
+      height={94}
+      className="h-auto max-h-[82px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+  </div>
+
+  {/* Logo Text */}
+  <div className="flex flex-col justify-center">
+    {/* DEV */}
+    <div className="text-[28px] font-black leading-none tracking-tight text-primary-red">
+      DEV
+    </div>
+
+    {/* ELEVATOR */}
+    <div className="mt-1 text-[25px] font-extrabold leading-none tracking-wide text-white">
+      ELEVATOR
+    </div>
+
+    {/* Premium Accent Line */}
+    <div className="mt-3 h-[2px] w-full bg-gradient-to-r from-primary-red via-primary-red to-transparent" />
+
+    {/* Tagline */}
+    <div className="mt-2 whitespace-nowrap text-[7px] font-semibold leading-none tracking-[0.18em] text-slate-400">
+      MOVE SAFELY, REACH EASILY
+    </div>
+  </div>
+</Link>
 
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300 sm:mt-6">
               Delivering reliable, safe and modern vertical mobility solutions

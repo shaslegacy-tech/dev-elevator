@@ -118,7 +118,7 @@ export default function Logo() {
             max-sm:text-[18px]
           "
         >
-          ELEVATOR
+          ELEVATORS
         </div>
 
         {/* Tagline */}
