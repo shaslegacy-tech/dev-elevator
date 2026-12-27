@@ -17,7 +17,7 @@ export default function Footer() {
       <div className="container-custom py-14 sm:py-16">
         <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.4fr_.8fr_1.2fr]">
           <div>
-            <Link href="/" className="inline-flex flex-col border-l-2 border-primary-red pl-4" aria-label="DEV ELEVATORS home">
+            <Link href="/" className="inline-flex flex-col border-l-2 border-[#D4A017] pl-4" aria-label="DEV ELEVATORS home">
               <span className="text-3xl font-black tracking-widest">DEV</span>
               <span className="text-xl font-extrabold tracking-[.22em]">ELEVATORS</span>
               <span className="mt-2 text-[9px] font-semibold tracking-[.14em] text-slate-400">LIFT CONTRACTORS</span>
@@ -26,9 +26,9 @@ export default function Footer() {
             <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">{siteConfig.serviceStrip}</p>
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-primary-red">Explore</h2>
+            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-[#D4A017]">Explore</h2>
             <ul className="mt-6 space-y-3">
-              {quickLinks.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex items-center gap-2 text-sm text-slate-300 transition hover:text-primary-red"><ArrowUpRight size={15}/>{link.label}</Link></li>)}
+              {quickLinks.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex items-center gap-2 text-sm text-slate-300 transition hover:text-[#F0C45B]"><ArrowUpRight size={15}/>{link.label}</Link></li>)}
             </ul>
           </div>
           <div>
