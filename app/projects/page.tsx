@@ -1,249 +1,163 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   Building2,
   CheckCircle2,
   ChevronRight,
-  Images,
+  MapPin,
 } from "lucide-react";
 
+const projectCategories = [
+  "All Projects",
+  "Residential",
+  "Commercial",
+  "Healthcare",
+  "Home Elevators",
+];
+
+const projects = [
+  {
+    title: "Modern Residential Elevator",
+    category: "Residential",
+    location: "Residential Building",
+    image: "/images/projects/project-1.png",
+    description: "A lift solution planned around the movement needs of a residential building.",
+  },
+  {
+    title: "Commercial Building Elevator",
+    category: "Commercial",
+    location: "Commercial Space",
+    image: "/images/projects/project-2.png",
+    description: "Elevator options for offices, business spaces and commercial properties.",
+  },
+  {
+    title: "Hospital Elevator Installation",
+    category: "Healthcare",
+    location: "Healthcare Facility",
+    image: "/images/projects/project-3.png",
+    description: "Lift solutions that consider access and movement needs in healthcare environments.",
+  },
+  {
+    title: "Premium Home Elevator",
+    category: "Home Elevators",
+    location: "Private Residence",
+    image: "/images/projects/project-4.png",
+    description: "A home elevator concept designed to complement private living spaces.",
+  },
+  {
+    title: "Apartment Mobility Solution",
+    category: "Residential",
+    location: "Apartment Complex",
+    image: "/images/projects/project-5.png",
+    description: "Residential vertical mobility options for multi-storey apartment buildings.",
+  },
+  {
+    title: "Corporate Elevator Project",
+    category: "Commercial",
+    location: "Office Building",
+    image: "/images/projects/project-6.png",
+    description: "Elevator solutions for everyday movement in corporate environments.",
+  },
+];
+
 export default function ProjectsPage() {
-    const projectCategories = [
-    "All Projects",
-    "Residential",
-    "Commercial",
-    "Healthcare",
-    "Home Elevators",
-    ];
+  const [activeCategory, setActiveCategory] = useState("All Projects");
+  const filteredProjects = useMemo(
+    () =>
+      activeCategory === "All Projects"
+        ? projects
+        : projects.filter((project) => project.category === activeCategory),
+    [activeCategory],
+  );
 
-    const [activeCategory, setActiveCategory] = useState("All Projects");
-
-    const projects = [
-        {
-            title: "Modern Residential Elevator",
-            category: "Residential",
-            location: "Residential Building",
-            image: "/images/projects/project-1.png",
-        },
-        {
-            title: "Commercial Building Elevator",
-            category: "Commercial",
-            location: "Commercial Space",
-            image: "/images/projects/project-2.png",
-        },
-        {
-            title: "Hospital Elevator Installation",
-            category: "Healthcare",
-            location: "Healthcare Facility",
-            image: "/images/projects/project-3.png",
-        },
-        {
-            title: "Premium Home Elevator",
-            category: "Home Elevators",
-            location: "Private Residence",
-            image: "/images/projects/project-4.png",
-        },
-        {
-            title: "Apartment Mobility Solution",
-            category: "Residential",
-            location: "Apartment Complex",
-            image: "/images/projects/project-5.png",
-        },
-        {
-            title: "Corporate Elevator Project",
-            category: "Commercial",
-            location: "Office Building",
-            image: "/images/projects/project-6.png",
-        },
-    ];
-
-    const featuredProject = {
-        category: "Residential Project",
-        title: "Modern Elevator Installation for Everyday Mobility",
-        description:
-            "A thoughtfully planned elevator solution designed to support smooth vertical movement while complementing the building's modern architectural environment.",
-        image: "/images/projects/project-1.png",
-        highlights: [
-            "Designed for residential building requirements",
-            "Smooth and dependable vertical mobility",
-            "Modern elevator cabin and finish",
-            "Professional installation approach",
-        ],
-    };
-
-    const filteredProjects =
-    activeCategory === "All Projects"
-      ? projects
-      : projects.filter(
-          (project) => project.category === activeCategory
-        );
   return (
-    <main>
-      {/* PROJECTS HERO */}
-      <section className="relative min-h-[500px] overflow-hidden">
-        {/* Background Image */}
+    <main className="bg-white">
+      <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-[#07162F] sm:min-h-[500px]">
         <Image
           src="/images/projects/projects-hero.png"
-          alt="DEV ELEVATOR completed elevator projects"
+          alt="Elevator interior and project environment"
           fill
           priority
-          className="object-cover"
+          sizes="100vw"
+          className="object-cover object-center"
         />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-primary-blue-dark/85" />
-
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/90 to-primary-blue-dark/45" />
-
-        {/* Decorative Accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-40 bg-primary-red" />
-
-        {/* Content */}
-        <div className="container-custom relative z-10 flex min-h-[500px] flex-col justify-center py-24">
-          {/* Breadcrumb */}
-          <div className="mb-12 flex items-center gap-2 text-sm">
-            <Link
-              href="/"
-              className="font-medium text-slate-300 transition hover:text-white"
-            >
-              Home
-            </Link>
-
-            <ChevronRight
-              size={16}
-              className="text-slate-500"
-            />
-
-            <span className="text-primary-red">
-              Projects
-            </span>
-          </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-end">
-            {/* Left Content */}
-            <div>
-              {/* Eyebrow */}
-              <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                  OUR PROJECTS
-                </span>
-              </div>
-
-              {/* Heading */}
-              <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
-                Elevating Spaces.
-                <br />
-
-                <span className="text-slate-300">
-                  Delivering Reliable Solutions.
-                </span>
-              </h1>
-
-              {/* Description */}
-              <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                Explore a selection of our elevator installation and mobility
-                projects designed to support residential, commercial and
-                specialized building requirements.
-              </p>
+        <div className="absolute inset-0 bg-[#07162F]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07162F] via-[#07162F]/90 to-[#07162F]/35" />
+        <div className="container-custom relative z-10 py-20 sm:py-24">
+          <div className="max-w-4xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#E6B93F]">
+              Project Gallery
+            </p>
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Elevating Spaces.{" "}
+              <span className="text-[#E6B93F]">Supporting Every Journey.</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-lg sm:leading-8">
+              Explore elevator project examples across residential, commercial,
+              healthcare and private home environments.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:-translate-y-0.5 hover:bg-[#E6B93F]"
+              >
+                Discuss Your Project <ArrowRight size={18} />
+              </Link>
+              <Link
+                href="/products"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/35 px-6 text-sm font-bold text-white transition hover:border-[#E6B93F] hover:text-[#E6B93F]"
+              >
+                Explore Products
+              </Link>
             </div>
-
-            {/* Right Info Card */}
-            <div className="border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm md:p-8">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-primary-red text-white">
-                  <Building2 size={24} />
-                </div>
-
-                <div>
-                  <h2 className="text-xl font-bold text-white">
-                    Diverse Projects
-                  </h2>
-
-                  <p className="mt-2 leading-7 text-slate-300">
-                    Elevator solutions designed for different building types,
-                    spaces and operational requirements.
-                  </p>
-                </div>
-              </div>
-
-              <div className="my-6 h-px bg-white/10" />
-
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 text-primary-red">
-                  <Images size={23} />
-                </div>
-
-                <div>
-                  <h2 className="text-xl font-bold text-white">
-                    Quality Execution
-                  </h2>
-
-                  <p className="mt-2 leading-7 text-slate-300">
-                    A closer look at our work, installation approach and
-                    commitment to dependable project delivery.
-                  </p>
-                </div>
-              </div>
+            <div className="mt-9 flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <Link href="/" className="transition hover:text-[#E6B93F]">Home</Link>
+              <ChevronRight size={14} />
+              <span className="text-[#E6B93F]">Projects</span>
             </div>
           </div>
         </div>
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#A9790A] via-[#F3D47B] to-[#A9790A]" />
       </section>
 
-      {/* PROJECT CATEGORIES / FILTER */}
-      <section className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-28">
-        {/* Decorative Background */}
-        <div className="absolute left-0 top-0 h-px w-40 bg-primary-red" />
-
-        <div className="container-custom relative z-10">
-          {/* Section Header */}
+      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+        <div className="container-custom">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="flex items-center justify-center gap-4">
-              <span className="h-px w-10 bg-primary-red" />
-
-              <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
-                PROJECT PORTFOLIO
-              </span>
-
-              <span className="h-px w-10 bg-primary-red" />
+            <div className="flex items-center justify-center gap-3">
+              <span className="h-px w-10 bg-[#D4A017]" />
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">
+                Explore Our Work
+              </p>
+              <span className="h-px w-10 bg-[#D4A017]" />
             </div>
-
-            <h2 className="mt-6 text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-              Explore Our Work
-              <br />
-
-              <span className="text-slate-500">
-                Across Different Spaces.
-              </span>
+            <h2 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1F44] sm:text-4xl md:text-5xl">
+              Solutions for{" "}
+              <span className="text-[#9A6E08]">Different Spaces.</span>
             </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-              Browse our completed and featured elevator projects across
-              residential, commercial, healthcare and specialized building
-              environments.
+            <p className="mt-5 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">
+              Browse the gallery by application and explore the types of
+              elevator environments we work with.
             </p>
           </div>
 
-          {/* Filter Buttons */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-9 flex gap-2 overflow-x-auto pb-3 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
             {projectCategories.map((category) => {
-              const isActive = activeCategory === category;
-
+              const selected = activeCategory === category;
               return (
                 <button
                   key={category}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setActiveCategory(category)}
-                  className={`border px-6 py-3 text-sm font-bold tracking-wide transition duration-300 ${
-                    isActive
-                      ? "border-primary-red bg-primary-red text-white shadow-lg shadow-primary-red/20"
-                      : "border-slate-200 bg-white text-primary-blue-dark hover:border-primary-red hover:text-primary-red"
+                  className={`min-h-11 shrink-0 rounded-md border px-5 text-xs font-extrabold tracking-wide transition sm:text-sm ${
+                    selected
+                      ? "border-[#D4A017] bg-[#0B1F44] text-white shadow-md"
+                      : "border-slate-200 bg-white text-[#435066] hover:border-[#D4A017] hover:text-[#0B1F44]"
                   }`}
                 >
                   {category}
@@ -252,257 +166,139 @@ export default function ProjectsPage() {
             })}
           </div>
 
-          {/* Active Category Indicator */}
-          <div className="mt-10 flex items-center justify-center gap-3 text-sm text-slate-500">
-            <span className="h-px w-8 bg-slate-300" />
-
+          <div className="mt-7 flex items-center justify-between border-b border-slate-200 pb-4 text-xs text-slate-500">
             <span>
-              Showing projects in{" "}
-              <span className="font-semibold text-primary-blue-dark">
-                {activeCategory}
-              </span>
+              Showing <strong className="text-[#0B1F44]">{filteredProjects.length}</strong>{" "}
+              {filteredProjects.length === 1 ? "item" : "items"}
             </span>
-
-            <span className="h-px w-8 bg-slate-300" />
-          </div>
-        </div>
-      </section>
-
-        {/* PROJECTS GRID */}
-      <section className="relative overflow-hidden bg-white py-20 lg:py-28">
-        <div className="container-custom">
-          {/* Section Intro */}
-          <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                  FEATURED PROJECTS
-                </span>
-              </div>
-
-              <h2 className="mt-5 text-3xl font-bold text-primary-blue-dark md:text-4xl">
-                Built for Different Spaces.
-              </h2>
-            </div>
-
-            <p className="max-w-xl text-sm leading-7 text-slate-600 md:text-base">
-              Explore selected elevator projects designed to meet different
-              building requirements while supporting safe and dependable
-              vertical mobility.
-            </p>
+            <span className="font-semibold text-[#9A6E08]">{activeCategory}</span>
           </div>
 
-          {/* Projects Grid */}
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {filteredProjects.map((project, index) => (
               <article
                 key={project.title}
-                className="group relative min-h-[420px] overflow-hidden bg-primary-blue-dark"
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-[0_8px_24px_rgba(11,31,68,.04)] transition duration-300 hover:-translate-y-1 hover:border-[#D4A017]/60 hover:shadow-[0_18px_38px_rgba(11,31,68,.11)]"
               >
-                {/* Project Image */}
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition duration-700 group-hover:scale-110"
-                />
-
-                {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-blue-dark via-primary-blue-dark/40 to-transparent" />
-
-                {/* Category Badge */}
-                <div className="absolute left-6 top-6">
-                  <span className="bg-primary-red px-4 py-2 text-xs font-bold tracking-[0.15em] text-white">
+                <div className="relative h-60 overflow-hidden bg-[#07162F] sm:h-64">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#07162F]/75 via-transparent to-[#07162F]/10" />
+                  <span className="absolute left-5 top-5 rounded-sm border border-[#E6B93F]/70 bg-[#0B1F44]/90 px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#F3D47B]">
                     {project.category}
                   </span>
+                  <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-md bg-[#D4A017] text-[#0B1F44]">
+                    <span className="text-xs font-extrabold">{String(index + 1).padStart(2, "0")}</span>
+                  </span>
                 </div>
-
-                {/* Bottom Content */}
-                <div className="absolute inset-x-0 bottom-0 p-7">
-                  <div className="mb-3 h-px w-10 bg-primary-red transition-all duration-300 group-hover:w-16" />
-
-                  <p className="text-sm font-medium text-slate-300">
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+                    <MapPin size={14} className="shrink-0 text-[#A97908]" />
                     {project.location}
-                  </p>
-
-                  <h3 className="mt-2 text-2xl font-bold text-white">
+                  </div>
+                  <h3 className="mt-3 text-xl font-extrabold leading-snug text-[#0B1F44] transition group-hover:text-[#9A6E08]">
                     {project.title}
                   </h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-[#647084]">
+                    {project.description}
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="mt-6 inline-flex min-h-11 items-center justify-between border-t border-slate-200 pt-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[#9A6E08] transition hover:text-[#0B1F44]"
+                  >
+                    Enquire About a Similar Project <ArrowUpRight size={17} />
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
 
-          {/* Empty State */}
           {filteredProjects.length === 0 && (
-            <div className="mt-12 border border-slate-200 bg-slate-50 py-16 text-center">
-              <p className="text-lg font-medium text-primary-blue-dark">
-                No projects found in this category.
-              </p>
+            <div className="mt-10 rounded-lg border border-slate-200 bg-white px-6 py-16 text-center">
+              <Building2 size={32} className="mx-auto text-[#B88917]" />
+              <p className="mt-4 font-bold text-[#0B1F44]">No gallery items in this category yet.</p>
+              <button
+                type="button"
+                onClick={() => setActiveCategory("All Projects")}
+                className="mt-4 text-sm font-bold text-[#9A6E08] underline underline-offset-4"
+              >
+                View all items
+              </button>
             </div>
           )}
         </div>
       </section>
 
-      {/* FEATURED PROJECT */}
-      <section className="relative overflow-hidden bg-primary-blue-dark py-20 lg:py-28">
-        {/* Decorative Elements */}
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/5" />
-
-        <div className="absolute -bottom-20 -left-20 h-56 w-56 border border-white/5" />
-
-        <div className="container-custom relative z-10">
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-            {/* Featured Image */}
-            <div className="relative">
-                {/* Red Accent Frame */}
-                <div className="absolute -left-3 -top-3 h-28 w-28 border-l-2 border-t-2 border-primary-red" />
-
-                <div className="relative min-h-[480px] overflow-hidden border border-white/10">
-                <Image
-                    src={featuredProject.image}
-                    alt={featuredProject.title}
-                    fill
-                    className="object-cover"
-                />
-
-                {/* Image Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-blue-dark/70 via-transparent to-transparent" />
-
-                {/* Image Label */}
-                <div className="absolute bottom-0 left-0 bg-primary-red px-6 py-4">
-                    <span className="text-xs font-bold tracking-[0.2em] text-white">
-                    FEATURED INSTALLATION
-                    </span>
-                </div>
-                </div>
-            </div>
-
-            {/* Featured Content */}
+      <section className="bg-[#0B1F44] py-16 sm:py-20">
+        <div className="container-custom">
+          <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
             <div>
-                {/* Eyebrow */}
-                <div className="flex items-center gap-4">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
-                    FEATURED PROJECT
-                </span>
-                </div>
-
-                {/* Category */}
-                <p className="mt-7 text-sm font-semibold tracking-[0.12em] text-slate-400">
-                {featuredProject.category.toUpperCase()}
-                </p>
-
-                {/* Title */}
-                <h2 className="mt-3 text-4xl font-bold leading-tight text-white md:text-5xl">
-                {featuredProject.title}
-                </h2>
-
-                {/* Description */}
-                <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                {featuredProject.description}
-                </p>
-
-                {/* Highlights */}
-                <div className="mt-9 space-y-4">
-                {featuredProject.highlights.map((highlight) => (
-                    <div
-                    key={highlight}
-                    className="flex items-start gap-4"
-                    >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-primary-red text-white">
-                        <CheckCircle2 size={17} />
-                    </div>
-
-                    <p className="pt-1 text-sm leading-6 text-slate-300 md:text-base">
-                        {highlight}
-                    </p>
-                    </div>
-                ))}
-                </div>
-
-                {/* CTA */}
-                <div className="mt-10">
-                <Link
-                    href="/products"
-                    className="inline-flex items-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-red-700"
-                >
-                    VIEW OUR PRODUCTS
-
-                    <ArrowUpRight size={18} />
-                </Link>
-                </div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B93F]">
+                From Planning to Support
+              </p>
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.12] text-white sm:text-4xl">
+                A Considered Approach to Every Lift Requirement.
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+                Building layout, usage and service needs all matter when
+                considering an elevator. Discuss your requirements with
+                DEV ELEVATORS to explore a suitable next step.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:-translate-y-0.5 hover:bg-[#E6B93F]"
+              >
+                Talk to Our Team <ArrowRight size={18} />
+              </Link>
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                "Understand the building and its usage",
+                "Review the lift category and site needs",
+                "Discuss installation or renovation",
+                "Plan maintenance and ongoing support",
+              ].map((item, index) => (
+                <div key={item} className="flex items-start gap-4 border border-white/10 bg-white/[0.045] p-5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-xs font-extrabold text-[#0B1F44]">
+                    {index + 1}
+                  </span>
+                  <span className="pt-1 text-sm font-semibold leading-6 text-white">{item}</span>
+                </div>
+              ))}
             </div>
+          </div>
         </div>
       </section>
 
-      {/* PROJECTS ENQUIRY CTA */}
-        <section className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-28">
-        {/* Decorative Elements */}
-        <div className="absolute left-0 top-0 h-px w-40 bg-primary-red" />
-
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-primary-blue-dark/5" />
-
-        <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full border border-primary-blue-dark/5" />
-
-        <div className="container-custom relative z-10">
-            <div className="border border-slate-200 bg-white px-7 py-10 shadow-sm md:px-12 md:py-14 lg:px-16 lg:py-16">
-            <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
-                
-                {/* Left Content */}
-                <div>
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                    <span className="h-px w-12 bg-primary-red" />
-
-                    <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    START YOUR PROJECT
-                    </span>
-                </div>
-
-                {/* Heading */}
-                <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-                    Have a Project in Mind?
-                    <br />
-
-                    <span className="text-slate-500">
-                    Let&apos;s Build It Together.
-                    </span>
-                </h2>
-
-                {/* Description */}
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-                    Tell us about your building and mobility requirements. Our team
-                    can help you explore the right elevator solution for your
-                    residential, commercial or specialized project.
-                </p>
-                </div>
-
-                {/* CTA Buttons */}
-                <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <Link
-                    href="/contact"
-                    className="inline-flex min-w-[220px] items-center justify-center bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.15em] text-white transition hover:bg-red-700"
-                >
-                    START AN ENQUIRY
-                </Link>
-
-                <Link
-                    href="/products"
-                    className="inline-flex min-w-[220px] items-center justify-center border border-primary-blue-dark/20 px-8 py-4 text-sm font-bold tracking-[0.15em] text-primary-blue-dark transition hover:border-primary-red hover:text-primary-red"
-                >
-                    EXPLORE PRODUCTS
-                </Link>
-                </div>
-
+      <section className="bg-[#F7F8FA] py-14 sm:py-16">
+        <div className="container-custom">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-[#9A6E08]">
+                <CheckCircle2 size={16} /> Start Your Enquiry
+              </div>
+              <h2 className="mt-4 text-2xl font-extrabold text-[#0B1F44] sm:text-3xl">
+                Have an elevator project in mind?
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-[#596273]">
+                Tell us about your building and lift requirements. Our team can
+                help you discuss the available options.
+              </p>
             </div>
-            </div>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 shrink-0 items-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]"
+            >
+              Request a Quote <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
-        </section>
+      </section>
     </main>
   );
 }
