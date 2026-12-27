@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About DEV ELEVATORS | Lift Contractors in Navi Mumbai",
+  description: "Learn about DEV ELEVATORS, providing passenger, home, goods and hospital lift installation, renovation and maintenance services in Ulwe and Navi Mumbai.",
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About DEV ELEVATORS | Lift Contractors in Navi Mumbai", description: "Learn about DEV ELEVATORS, providing passenger, home, goods and hospital lift installation, renovation and maintenance services in Ulwe and Navi Mumbai.", type: "website" },
+};
+
 import Image from "next/image";
 import Link from "next/link";
 import {
