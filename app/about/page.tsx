@@ -1,599 +1,202 @@
 import Image from "next/image";
 import Link from "next/link";
-import { 
-    Award,
-    CheckCircle2, 
-    ChevronRight, 
-    Eye,
-    Headphones,
-    ShieldCheck,
-    Target, 
-    Users
+import {
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  ShieldCheck,
+  Target,
+  Wrench,
 } from "lucide-react";
+import { siteConfig } from "@/data/site";
+
+const capabilities = [
+  { title: "Passenger Lifts", description: "Lift solutions for residential and commercial buildings." },
+  { title: "Home Lifts", description: "Convenient vertical mobility solutions for private homes." },
+  { title: "Goods Lifts", description: "Practical lift solutions for moving goods between floors." },
+  { title: "Hospital Lifts", description: "Lift solutions designed around healthcare building requirements." },
+];
+
+const services = [
+  "New lift installation",
+  "Existing lift renovation",
+  "AMC and maintenance",
+  "Lift modernization",
+  "Spares and components",
+  "Project consultation",
+];
 
 export default function AboutPage() {
   return (
-    <main>
-      {/* =====================================================
-          PHASE 2 — STEP 1.1
-          ABOUT PAGE HERO / BANNER
-      ===================================================== */}
-      <section className="relative flex min-h-[420px] items-center overflow-hidden">
-        {/* Background Image */}
+    <main className="bg-white">
+      <section className="relative isolate flex min-h-[390px] items-center overflow-hidden bg-[#07162F] sm:min-h-[460px]">
         <Image
           src="/images/about/about-hero.png"
-          alt="Modern elevator architecture"
+          alt="Modern elevator interior"
           fill
           priority
-          className="object-cover"
+          sizes="100vw"
+          className="object-cover object-center"
         />
+        <div className="absolute inset-0 -z-0 bg-[linear-gradient(90deg,rgba(7,22,47,.96)_0%,rgba(7,22,47,.84)_55%,rgba(7,22,47,.35)_100%)]" />
+        <div className="container-custom relative z-10 py-20 sm:py-24">
+          <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#E6B93F]">About {siteConfig.name}</p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            Elevating Every Journey.{" "}
+            <span className="text-[#E6B93F]">Building Confidence.</span>
+          </h1>
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-lg sm:leading-8">
+            Lift installation, renovation and maintenance solutions for residential, commercial and specialised spaces.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-300">
+            <Link href="/" className="transition hover:text-[#E6B93F]">Home</Link>
+            <span className="text-[#E6B93F]">/</span>
+            <span className="text-white">About Us</span>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#A9790A] via-[#F3D47B] to-[#A9790A]" />
+      </section>
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-primary-blue-dark/85" />
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="container-custom grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative mx-2 sm:mx-3">
+            <div className="absolute -right-3 -top-3 h-full w-full border-r-2 border-t-2 border-[#D4A017] sm:-right-5 sm:-top-5 sm:border-r-4 sm:border-t-4" />
+            <div className="relative min-h-[320px] overflow-hidden rounded-lg bg-slate-100 sm:min-h-[470px]">
+              <Image
+                src="/images/about/about-company.png"
+                alt="Elevator installation and engineering"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="h-px w-12 bg-[#D4A017]" />
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">Who We Are</p>
+            </div>
+            <h2 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0B1F44] sm:text-4xl lg:text-5xl">
+              Vertical Mobility,{" "}
+              <span className="text-[#9A6E08]">Handled with Care.</span>
+            </h2>
+            <p className="mt-6 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">
+              {siteConfig.name} provides elevator solutions for buildings with different uses and requirements. Our work covers new lift installation, renovation, maintenance and modernization.
+            </p>
+            <p className="mt-4 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">
+              We understand that every building has its own space, usage and movement needs. We focus on understanding those requirements and helping customers identify a suitable lift solution.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                "Solutions for different building types",
+                "Installation and renovation services",
+                "Maintenance and AMC support",
+                "Spares and component assistance",
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#B88917]" />
+                  <span className="text-sm font-semibold leading-6 text-[#26354B]">{item}</span>
+                </div>
+              ))}
+            </div>
+            <Link href="/contact" className="mt-9 inline-flex min-h-12 items-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:-translate-y-0.5 hover:bg-[#E6B93F]">
+              Discuss Your Requirements <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
-        {/* Additional Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/80 to-transparent" />
-
-        {/* Content */}
-        <div className="container-custom relative z-10 py-24">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-3">
-            <span className="h-px w-12 bg-primary-red" />
-
-            <p className="section-eyebrow text-primary-red">
-              ABOUT DEV ELEVATORS
+      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+        <div className="container-custom">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">Our Lift Range</p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#0B1F44] sm:text-4xl lg:text-5xl">
+              Solutions for Different Spaces.
+            </h2>
+            <p className="mt-5 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">
+              Explore the lift categories we work with across residential, commercial and specialised environments.
             </p>
           </div>
-
-          {/* Heading */}
-          <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
-            Elevating Every Journey.
-            <br />
-
-            <span className="text-slate-300">
-              Building Trust Along the Way.
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            DEV ELEVATORSS delivers reliable, safe and modern vertical mobility
-            solutions designed for residential, commercial, healthcare and
-            industrial spaces.
-          </p>
-
-          {/* Breadcrumb */}
-          <div className="mt-10 flex items-center gap-2 text-sm">
-            <Link
-              href="/"
-              className="font-medium text-white transition hover:text-primary-red"
-            >
-              Home
-            </Link>
-
-            <ChevronRight
-              size={16}
-              className="text-slate-400"
-            />
-
-            <span className="text-primary-red">
-              About Us
-            </span>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+            {capabilities.map((item, index) => (
+              <article key={item.title} className="group border border-slate-200 bg-white p-6 shadow-[0_8px_24px_rgba(11,31,68,.04)] transition hover:-translate-y-1 hover:border-[#D4A017]/60 hover:shadow-[0_16px_34px_rgba(11,31,68,.09)] sm:p-7">
+                <span className="text-xs font-extrabold tracking-[0.16em] text-[#B88917]">0{index + 1}</span>
+                <h3 className="mt-5 text-xl font-extrabold text-[#0B1F44]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#647084]">{item.description}</p>
+                <div className="mt-6 h-1 w-10 bg-[#D4A017] transition-all group-hover:w-16" />
+              </article>
+            ))}
           </div>
         </div>
-
-        {/* Decorative Bottom Accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-32 bg-primary-red" />
       </section>
 
-      {/* =====================================================
-          PHASE 2 — STEP 1.2
-          COMPANY INTRODUCTION
-      ===================================================== */}
-      <section className="bg-white py-16 md:py-20 lg:py-24">
+      <section className="bg-[#0B1F44] py-16 sm:py-20 lg:py-24">
         <div className="container-custom">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-
-            {/* LEFT — COMPANY IMAGE */}
-            <div className="relative">
-              <div className="relative min-h-[420px] overflow-hidden md:min-h-[520px]">
-                <Image
-                  src="/images/about/about-company.png"
-                  alt="DEV ELEVATORSS professional elevator solutions"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Experience Badge */}
-              <div className="absolute -bottom-6 -right-3 hidden bg-primary-red px-7 py-6 text-white shadow-xl md:block lg:-right-6">
-                <div className="text-3xl font-extrabold">
-                  Lift
-                </div>
-
-                <div className="mt-1 text-xs font-semibold tracking-wide text-white/90">
-                  LIFT SOLUTIONS
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT — COMPANY CONTENT */}
+          <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
             <div>
-              {/* Eyebrow */}
-              <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <p className="text-xs font-bold tracking-[0.22em] text-primary-red">
-                  WHO WE ARE
-                </p>
-              </div>
-
-              {/* Heading */}
-              <h2 className="mt-5 text-3xl font-bold leading-tight text-primary-blue md:text-4xl lg:text-5xl">
-                Reliable Vertical Mobility.
-                <br />
-                <span className="text-slate-500">
-                  Built Around Your Needs.
-                </span>
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B93F]">Our Approach</p>
+              <h2 className="mt-5 text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                The Right Support at{" "}
+                <span className="text-[#E6B93F]">Every Stage.</span>
               </h2>
-
-              {/* Description */}
-              <p className="mt-6 text-base leading-8 text-slate-600">
-                DEV ELEVATORSS delivers reliable and modern elevator solutions
-                designed to meet the needs of residential, commercial,
-                healthcare and industrial buildings.
+              <p className="mt-6 text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+                From planning a new installation to caring for an existing lift, we offer services that address key stages of an elevator’s lifecycle.
               </p>
-
-              <p className="mt-4 text-base leading-8 text-slate-600">
-                From new installations and modernization to maintenance and
-                ongoing support, we focus on safety, quality and dependable
-                performance at every stage of your journey.
-              </p>
-
-              {/* Highlights */}
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={21}
-                    className="mt-0.5 shrink-0 text-primary-red"
-                  />
-
-                  <span className="text-sm leading-6 text-slate-700">
-                    Reliable and high-quality solutions
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={21}
-                    className="mt-0.5 shrink-0 text-primary-red"
-                  />
-
-                  <span className="text-sm leading-6 text-slate-700">
-                    Experienced technical professionals
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={21}
-                    className="mt-0.5 shrink-0 text-primary-red"
-                  />
-
-                  <span className="text-sm leading-6 text-slate-700">
-                    Safety-focused installation practices
-                  </span>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={21}
-                    className="mt-0.5 shrink-0 text-primary-red"
-                  />
-
-                  <span className="text-sm leading-6 text-slate-700">
-                    Dedicated maintenance and support
-                  </span>
-                </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <div className="flex items-center gap-3 border border-white/15 bg-white/[0.05] px-4 py-3 text-sm font-semibold text-white"><Target size={19} className="text-[#E6B93F]" /> Requirement-led</div>
+                <div className="flex items-center gap-3 border border-white/15 bg-white/[0.05] px-4 py-3 text-sm font-semibold text-white"><ShieldCheck size={19} className="text-[#E6B93F]" /> Safety-focused</div>
+                <div className="flex items-center gap-3 border border-white/15 bg-white/[0.05] px-4 py-3 text-sm font-semibold text-white"><Wrench size={19} className="text-[#E6B93F]" /> Service-oriented</div>
               </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {services.map((service, index) => (
+                <div key={service} className="flex items-center gap-4 border border-white/10 bg-white/[0.045] p-5 transition hover:border-[#D4A017]/60 hover:bg-white/[0.08]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-xs font-extrabold text-[#0B1F44]">{index + 1}</span>
+                  <span className="text-sm font-semibold leading-6 text-white">{service}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
-      {/* =====================================================
-            PHASE 2 — STEP 1.3
-            OUR APPROACH
-        ===================================================== */}
-        <section className="bg-[#f6f8fb] py-16 md:py-20 lg:py-24">
+
+      <section className="py-16 sm:py-20 lg:py-24">
         <div className="container-custom">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-
-            {/* LEFT — OUR STORY */}
-            <div>
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <p className="section-eyebrow text-primary-red">
-                    OUR JOURNEY
-                </p>
-                </div>
-
-                {/* Heading */}
-                <h2 className="mt-5 text-3xl font-bold leading-tight text-primary-blue md:text-4xl lg:text-5xl">
-                Building Trust Through
-                <br />
-                <span className="text-slate-500">
-                    Experience & Expertise.
-                </span>
-                </h2>
-
-                {/* Content */}
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600">
-                Over the years, DEV ELEVATORSS has grown with a clear focus on
-                delivering dependable vertical mobility solutions that meet the
-                evolving needs of modern buildings.
-                </p>
-
-                <p className="mt-4 max-w-2xl text-base leading-8 text-slate-600">
-                Our journey is built on technical expertise, professional service
-                and long-term relationships with our clients. From installation to
-                maintenance, we work with the same commitment to quality, safety
-                and reliability.
-                </p>
-
-                {/* Stats */}
-                <div className="mt-10 grid max-w-xl grid-cols-2 gap-8 border-t border-slate-200 pt-8">
-                <div>
-                    <div className="text-4xl font-extrabold text-primary-blue">
-                    Lift
-                    </div>
-
-                    <p className="mt-2 text-sm font-medium text-slate-500">
-                    Lift Categories
-                    </p>
-                </div>
-
-                <div>
-                    <div className="text-4xl font-extrabold text-primary-blue">
-                    Service
-                    </div>
-
-                    <p className="mt-2 text-sm font-medium text-slate-500">
-                    Service Capabilities
-                    </p>
-                </div>
-                </div>
-            </div>
-
-            {/* RIGHT — EXPERIENCE PANEL */}
-            <div className="relative">
-                <div className="bg-primary-blue p-8 md:p-10 lg:p-12">
-
-                <p className="text-xs font-bold tracking-[0.22em] text-primary-red">
-                    SOLUTIONS THAT MATTER
-                </p>
-
-                <div className="mt-8">
-                    <span className="block text-7xl font-extrabold leading-none text-white md:text-8xl">
-                    Lift
-                    </span>
-
-                    <p className="mt-4 text-lg font-semibold text-white">
-                    Installation & Maintenance
-                    </p>
-
-                    <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
-                    Delivering reliable elevator solutions with a strong commitment
-                    to safety, quality workmanship and dependable service.
-                    </p>
-                </div>
-
-                {/* Bottom accent */}
-                <div className="mt-10 h-px w-full bg-white/15" />
-
-                <div className="mt-8 grid grid-cols-2 gap-6">
-                    <div>
-                    <span className="block text-2xl font-bold text-white">
-                        Multiple
-                    </span>
-
-                    <span className="mt-1 block text-xs uppercase tracking-wide text-slate-400">
-                        Happy Clients
-                    </span>
-                    </div>
-
-                    <div>
-                    <span className="block text-2xl font-bold text-white">
-                        Multiple
-                    </span>
-
-                    <span className="mt-1 block text-xs uppercase tracking-wide text-slate-400">
-                        Maintenance Projects
-                    </span>
-                    </div>
-                </div>
-                </div>
-
-                {/* Decorative red accent */}
-                <div className="absolute -bottom-4 -right-4 hidden h-20 w-20 bg-primary-red lg:block" />
-            </div>
-
-            </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <article className="relative overflow-hidden rounded-lg bg-[#07162F] p-7 text-white sm:p-10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#D4A017] text-[#0B1F44]"><Target size={24} /></div>
+              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B93F]">Our Mission</p>
+              <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">Dependable Mobility for Every Building.</h2>
+              <p className="mt-4 text-sm leading-7 text-slate-300">
+                To provide suitable elevator solutions with attention to safety, quality workmanship and dependable service.
+              </p>
+            </article>
+            <article className="relative overflow-hidden rounded-lg border border-slate-200 bg-[#F7F8FA] p-7 sm:p-10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#0B1F44] text-[#E6B93F]"><Eye size={24} /></div>
+              <p className="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">Our Vision</p>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0B1F44] sm:text-3xl">A Better Way to Move Between Floors.</h2>
+              <p className="mt-4 text-sm leading-7 text-[#596273]">
+                To be a trusted elevator services partner by supporting customers with practical solutions and consistent attention to their building needs.
+              </p>
+            </article>
+          </div>
         </div>
-        </section>
+      </section>
 
-        {/* STEP 1.4 — MISSION & VISION */}
-        <section className="bg-slate-100 py-20 md:py-28">
+      <section className="bg-[#F7F8FA] py-14 sm:py-16">
         <div className="container-custom">
-            {/* Section Heading */}
-            <div className="mx-auto mb-14 max-w-3xl text-center">
-            <div className="flex items-center justify-center gap-3">
-                <span className="h-px w-10 bg-primary-red" />
-
-                <p className="section-eyebrow text-primary-red">
-                WHAT DRIVES US
-                </p>
-
-                <span className="h-px w-10 bg-primary-red" />
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">Let’s Talk</p>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0B1F44] sm:text-3xl">Looking for an elevator solution?</h2>
+              <p className="mt-3 text-sm leading-7 text-[#596273]">Contact our team to discuss your building, lift type and service requirements.</p>
             </div>
-
-            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-primary-blue-dark md:text-4xl lg:text-5xl">
-                Guided by Purpose.
-                <br />
-
-                <span className="text-slate-500">
-                Focused on the Future.
-                </span>
-            </h2>
-            </div>
-
-            {/* Mission & Vision Cards */}
-            <div className="grid gap-8 lg:grid-cols-2">
-            {/* Mission */}
-            <div className="group relative overflow-hidden bg-primary-blue-dark p-8 md:p-12">
-                {/* Decorative Element */}
-                <div className="absolute right-0 top-0 h-32 w-32 bg-white/5" />
-
-                {/* Icon */}
-                <div className="relative flex h-16 w-16 items-center justify-center bg-primary-red text-white">
-                <Target size={30} strokeWidth={1.8} />
-                </div>
-
-                <p className="relative mt-8 text-xs font-bold tracking-[0.22em] text-primary-red">
-                OUR MISSION
-                </p>
-
-                <h3 className="relative mt-4 text-3xl font-bold text-white md:text-4xl">
-                Delivering Mobility
-                <br />
-                You Can Depend On.
-                </h3>
-
-                <p className="relative mt-6 max-w-xl text-base leading-8 text-slate-300">
-                Our mission is to provide safe, reliable and high-quality elevator
-                solutions that make vertical mobility simple and dependable for every
-                type of building.
-                </p>
-
-                <p className="relative mt-4 max-w-xl text-base leading-8 text-slate-400">
-                Through professional service, technical expertise and a strong
-                commitment to quality, we aim to build long-term trust with every
-                client we serve.
-                </p>
-
-                {/* Bottom Accent */}
-                <div className="absolute bottom-0 left-0 h-1 w-24 bg-primary-red transition-all duration-300 group-hover:w-40" />
-            </div>
-
-            {/* Vision */}
-            <div className="group relative overflow-hidden bg-white p-8 shadow-sm md:p-12">
-                {/* Decorative Element */}
-                <div className="absolute right-0 top-0 h-32 w-32 bg-primary-red/5" />
-
-                {/* Icon */}
-                <div className="relative flex h-16 w-16 items-center justify-center bg-primary-red text-white">
-                <Eye size={30} strokeWidth={1.8} />
-                </div>
-
-                <p className="relative mt-8 text-xs font-bold tracking-[0.22em] text-primary-red">
-                OUR VISION
-                </p>
-
-                <h3 className="relative mt-4 text-3xl font-bold text-primary-blue-dark md:text-4xl">
-                Moving Towards a
-                <br />
-                Smarter Future.
-                </h3>
-
-                <p className="relative mt-6 max-w-xl text-base leading-8 text-slate-600">
-                We envision DEV ELEVATORSS as a trusted name in modern vertical mobility,
-                recognized for dependable solutions, innovation and exceptional
-                customer service.
-                </p>
-
-                <p className="relative mt-4 max-w-xl text-base leading-8 text-slate-500">
-                As buildings and cities continue to evolve, we aim to grow with them
-                by delivering efficient, safe and future-ready elevator solutions.
-                </p>
-
-                {/* Bottom Accent */}
-                <div className="absolute bottom-0 left-0 h-1 w-24 bg-primary-red transition-all duration-300 group-hover:w-40" />
-            </div>
-            </div>
+            <Link href="/contact" className="inline-flex min-h-12 shrink-0 items-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]">
+              Contact DEV ELEVATORS <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
-        </section>
-
-        {/* STEP 1.5 — WHY CHOOSE DEV ELEVATORS */}
-        <section className="bg-white py-20 md:py-28">
-        <div className="container-custom">
-            <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-            
-            {/* Left Content */}
-            <div>
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <p className="section-eyebrow text-primary-red">
-                    WHY CHOOSE US
-                </p>
-                </div>
-
-                {/* Heading */}
-                <h2 className="mt-6 text-4xl font-extrabold leading-tight text-primary-blue-dark md:text-5xl">
-                Built on Trust.
-                <br />
-
-                <span className="text-slate-500">
-                    Driven by Quality.
-                </span>
-                </h2>
-
-                {/* Description */}
-                <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
-                Choosing the right elevator partner means choosing long-term safety,
-                reliability and peace of mind. At DEV ELEVATORSS, we combine technical
-                expertise with dependable service to deliver solutions you can trust.
-                </p>
-
-                <p className="mt-5 max-w-xl text-base leading-8 text-slate-500">
-                From installation to ongoing maintenance, our team focuses on quality
-                workmanship, responsive support and solutions designed around your
-                building&apos;s requirements.
-                </p>
-
-                {/* Bottom Accent */}
-                <div className="mt-9 h-1 w-20 bg-primary-red" />
-            </div>
-
-            {/* Right Feature Cards */}
-            <div className="grid gap-5 sm:grid-cols-2">
-                
-                {/* Safety */}
-                <div className="group border border-slate-200 bg-slate-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-primary-red/30 hover:bg-white hover:shadow-lg">
-                <div className="flex h-14 w-14 items-center justify-center bg-primary-blue-dark text-white transition group-hover:bg-primary-red">
-                    <ShieldCheck size={27} strokeWidth={1.8} />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold text-primary-blue-dark">
-                    Safety First
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                    Safety-focused practices and dependable systems designed with
-                    passengers and buildings in mind.
-                </p>
-                </div>
-
-                {/* Quality */}
-                <div className="group border border-slate-200 bg-slate-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-primary-red/30 hover:bg-white hover:shadow-lg">
-                <div className="flex h-14 w-14 items-center justify-center bg-primary-blue-dark text-white transition group-hover:bg-primary-red">
-                    <Award size={27} strokeWidth={1.8} />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold text-primary-blue-dark">
-                    Quality Solutions
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                    Reliable elevator solutions supported by quality workmanship and
-                    professional standards.
-                </p>
-                </div>
-
-                {/* Experience */}
-                <div className="group border border-slate-200 bg-slate-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-primary-red/30 hover:bg-white hover:shadow-lg">
-                <div className="flex h-14 w-14 items-center justify-center bg-primary-blue-dark text-white transition group-hover:bg-primary-red">
-                    <Users size={27} strokeWidth={1.8} />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold text-primary-blue-dark">
-                    Expert Team
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                    Experienced professionals with the technical knowledge to handle
-                    diverse elevator requirements.
-                </p>
-                </div>
-
-                {/* Support */}
-                <div className="group border border-slate-200 bg-slate-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-primary-red/30 hover:bg-white hover:shadow-lg">
-                <div className="flex h-14 w-14 items-center justify-center bg-primary-blue-dark text-white transition group-hover:bg-primary-red">
-                    <Headphones size={27} strokeWidth={1.8} />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold text-primary-blue-dark">
-                    Reliable Support
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-slate-500">
-                    Responsive service and ongoing maintenance support whenever your
-                    building needs us.
-                </p>
-                </div>
-
-            </div>
-            </div>
-        </div>
-        </section>
-
-        {/* STEP 1.6 — CTA SECTION */}
-        <section className="relative overflow-hidden bg-primary-blue-dark">
-        {/* Decorative Background */}
-        <div className="absolute right-0 top-0 h-40 w-40 bg-white/[0.03]" />
-        <div className="absolute bottom-0 left-0 h-2 w-32 bg-primary-red" />
-
-        <div className="container-custom relative z-10 py-20 md:py-24 lg:py-28">
-            <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
-            {/* Content */}
-            <div className="max-w-3xl">
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <p className="section-eyebrow text-primary-red">
-                    LET&apos;S GET STARTED
-                </p>
-                </div>
-
-                {/* Heading */}
-                <h2 className="mt-6 text-4xl font-extrabold leading-tight text-white md:text-5xl">
-                Ready to Elevate
-                <br />
-
-                <span className="text-slate-300">
-                    Your Building?
-                </span>
-                </h2>
-
-                {/* Description */}
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                Let&apos;s discuss your elevator requirements and help you find
-                a reliable, safe and efficient solution designed for your building.
-                </p>
-            </div>
-
-            {/* CTA Buttons */}
-            <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
-                <Link
-                href="/contact"
-                className="inline-flex min-h-14 items-center justify-center rounded-md bg-primary-red px-7 text-sm font-bold tracking-wide text-white transition hover:bg-primary-red-dark"
-                >
-                GET A QUOTE
-                </Link>
-
-                <Link
-                href="/contact"
-                className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/25 px-7 text-sm font-bold tracking-wide text-white transition hover:border-primary-red hover:bg-white/5"
-                >
-                CONTACT US
-                </Link>
-            </div>
-            </div>
-        </div>
-        </section>
+      </section>
     </main>
   );
 }
