@@ -134,7 +134,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-[#0B1F44]/85" />
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/90 to-primary-blue-dark/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F44] via-[#0B1F44]/90 to-[#0B1F44]/45" />
 
         {/* Decorative Accent */}
         <div className="absolute bottom-0 left-0 h-1 w-40 bg-[#D4A017]" />
