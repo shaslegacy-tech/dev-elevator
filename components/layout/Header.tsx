@@ -45,9 +45,11 @@ export default function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    document.body.classList.toggle("mobile-menu-open", mobileMenuOpen);
 
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("mobile-menu-open");
     };
   }, [mobileMenuOpen]);
 
@@ -287,7 +289,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary-blue shadow-sm transition hover:border-[#D4A017] hover:text-[#9A6E08] 22xl:hidden"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary-blue shadow-sm transition hover:border-[#D4A017] hover:text-[#9A6E08] 2xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
@@ -302,14 +304,14 @@ export default function Header() {
           <button
             type="button"
             aria-label="Close navigation menu"
-            className={`fixed inset-x-0 bottom-0 z-40 bg-slate-950/45 backdrop-blur-[2px] 2xl:hidden ${scrolled ? "top-[68px]" : "top-[124px]"}`}
+            className={`fixed inset-x-0 bottom-0 z-40 bg-slate-950/45 backdrop-blur-[2px] 2xl:hidden ${scrolled ? "top-[82px]" : "top-[142px]"}`}
             onClick={() => setMobileMenuOpen(false)}
           />
 
           <div
             className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white shadow-[0_20px_50px_rgba(7,22,47,0.18)] 2xl:hidden ${scrolled ? "top-[68px]" : "top-[124px]"}`}
           >
-            <nav className="container-custom flex h-full flex-col overflow-y-auto overscroll-contain py-4">
+            <nav className="container-custom flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+24px)] pt-4">
               <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-4">
                 <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#A97908]">MENU</span>
                 <span className="text-[10px] font-semibold tracking-[0.12em] text-slate-400">DEV ELEVATORS</span>
@@ -372,12 +374,12 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#E6B93F] px-6 text-sm font-extrabold tracking-[0.08em] text-[#0B1F44] shadow-[0_8px_22px_rgba(212,160,23,0.22)] transition hover:-translate-y-0.5"
+                className="mt-6 mb-2 flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#E6B93F] px-6 text-sm font-extrabold tracking-[0.08em] text-[#0B1F44] shadow-[0_8px_22px_rgba(212,160,23,0.22)] transition hover:-translate-y-0.5"
               >
                 <FileText size={18} />
                 GET A QUOTE
               </Link>
-              <div className="mt-auto pt-8 text-center text-[10px] font-semibold tracking-[0.12em] text-slate-400">
+              <div className="mt-4 shrink-0 pt-4 text-center text-[10px] font-semibold tracking-[0.12em] text-slate-400">
                 ELEVATING PEOPLE &amp; SPACES
               </div>
             </nav>
