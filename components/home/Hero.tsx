@@ -1,141 +1,85 @@
 import Image from "next/image";
 import Link from "next/link";
-
-import {
-  ArrowRight,
-  CheckCircle2,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
-
+import { ArrowRight, CheckCircle2, Phone, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 const highlights = [
-  "Modern Elevator Solutions",
-  "Professional Installation",
-  "Reliable Maintenance Support",
+  "Passenger, home, goods & hospital lifts",
+  "New installation and renovation",
+  "AMC and maintenance services",
 ];
 
 export default function Hero() {
   return (
-    <section className="py-16 md:py-20 lg:py-24 relative min-h-[760px] overflow-hidden bg-primary-blue-dark">
-         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-      {/* Background Image */}
-      <div className="absolute inset-0">
+    <section className="relative isolate min-h-[680px] overflow-hidden bg-primary-blue-dark">
+      <div className="absolute inset-0 -z-20">
         <Image
           src="/images/hero/elevator-hero.jpeg"
-          alt="Modern premium elevator"
+          alt="Modern elevator interior"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center"
         />
-
-        {/* Main dark overlay */}
-        <div className="absolute inset-0 bg-primary-blue-dark/65" />
-
-        {/* Left gradient for readable content */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/85 to-primary-blue-dark/15" />
-
-        {/* Bottom overlay */}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-primary-blue-dark/80 to-transparent" />
       </div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/90 to-primary-blue-dark/45" />
+      <div className="absolute -right-28 top-16 -z-10 h-[440px] w-[440px] rounded-full border border-white/10" />
+      <div className="absolute -right-12 top-32 -z-10 h-[310px] w-[310px] rounded-full border border-primary-red/40" />
 
-      {/* Decorative Shapes */}
-      <div className="absolute -right-32 top-20 h-96 w-96 rounded-full border border-white/10" />
-      <div className="absolute -right-10 top-32 h-72 w-72 rounded-full border border-white/10" />
-
-      {/* Hero Content */}
-      <div className="container-custom relative z-10 flex min-h-[760px] items-center py-20">
+      <div className="container-custom flex min-h-[680px] items-center py-20">
         <div className="max-w-3xl">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-3">
-            <span className="h-px w-12 bg-primary-red" />
-
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-red-300">
-              Welcome to Dev Elevator
-            </p>
+          <div className="inline-flex items-center gap-3 border border-primary-red/50 bg-white/5 px-4 py-2 backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-primary-red" />
+            <span className="text-[10px] font-bold tracking-[0.19em] text-white sm:text-xs">
+              {siteConfig.descriptor}
+            </span>
           </div>
 
-          {/* Heading */}
-          <h1 className="mt-7 text-5xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Elevating Your
+          <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.24em] text-primary-red">
+            Welcome to DEV ELEVATORS
+          </p>
+          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            Moving People.
             <br />
-
-            <span className="text-blue-200">
-              World with Confidence.
-            </span>
+            <span className="text-primary-red">Building Confidence.</span>
           </h1>
-
-          {/* Description */}
           <p className="mt-7 max-w-2xl text-base leading-8 text-slate-200 sm:text-lg">
-            We provide high-quality, safe and reliable elevator solutions
-            for residential, commercial and industrial buildings — designed
-            for smooth performance and long-term reliability.
+            Complete lift solutions for residential, commercial and specialised buildings — from new installation and renovation to dependable maintenance.
           </p>
 
-          {/* Highlights */}
-          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {highlights.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2 text-sm font-medium text-slate-200"
-              >
-                <CheckCircle2
-                  size={18}
-                  className="shrink-0 text-red-400"
-                />
-
+              <div key={item} className="flex items-center gap-3 text-sm font-medium text-slate-100">
+                <CheckCircle2 size={18} className="shrink-0 text-primary-red" />
                 <span>{item}</span>
               </div>
             ))}
           </div>
 
-          {/* CTA Buttons */}
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/products"
-              className="inline-flex min-h-[54px] items-center gap-3 rounded-md bg-primary-red px-7 text-sm font-bold text-white shadow-xl shadow-black/20 transition hover:-translate-y-1 hover:bg-primary-red-dark"
-            >
-              Explore Products
-              <ArrowRight size={19} />
+            <Link href="/contact" className="inline-flex min-h-14 items-center gap-3 bg-primary-red px-7 text-sm font-extrabold text-primary-blue-dark shadow-xl transition hover:-translate-y-1 hover:bg-primary-red-dark">
+              Request a Quote <ArrowRight size={18} />
             </Link>
-
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[54px] items-center gap-3 rounded-md border border-white/40 bg-white/5 px-7 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-primary-blue"
-            >
-              Contact Us
-            </Link>
+            <a href={`tel:${siteConfig.phoneRaw}`} className="inline-flex min-h-14 items-center gap-3 border border-white/35 bg-white/5 px-7 text-sm font-bold text-white backdrop-blur-sm transition hover:border-primary-red hover:bg-white/10">
+              <Phone size={18} /> {siteConfig.phone}
+            </a>
           </div>
+          <p className="mt-7 text-xs font-semibold tracking-[0.16em] text-white/65">
+            {siteConfig.serviceStrip}
+          </p>
         </div>
       </div>
 
-      {/* Floating Contact Buttons */}
-      <div className="absolute bottom-8 right-6 z-20 flex flex-col gap-3">
-        {/* Call */}
-        <a
-          href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-          aria-label="Call Dev Elevator"
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-red text-white shadow-xl transition hover:-translate-y-1 hover:bg-primary-red-dark"
-        >
-          <Phone size={22} />
-        </a>
-
-        {/* WhatsApp */}
-        <a
-          href={`https://wa.me/${siteConfig.whatsapp}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-primary-blue shadow-xl transition hover:-translate-y-1"
-        >
-          <MessageCircle size={23} />
-        </a>
-      </div>
-
-      {/* Bottom red accent */}
       <div className="absolute bottom-0 left-0 h-1 w-full bg-primary-red" />
-            </div>
+      <a
+        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent("Hello DEV ELEVATORS, I would like to enquire about your lift services.")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Enquire with DEV ELEVATORS on WhatsApp"
+        className="absolute bottom-7 right-7 z-10 hidden h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 md:flex"
+      >
+        <MessageCircle size={22} />
+      </a>
     </section>
   );
 }
