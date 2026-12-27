@@ -111,7 +111,7 @@ export default function Header() {
           {/* Contact */}
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
             <a
-              href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+              href={`tel:${siteConfig.phoneRaw}`}
               className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-200 transition hover:text-white sm:text-sm"
             >
               <Phone size={16} />
