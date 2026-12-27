@@ -50,6 +50,10 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} DEV ELEVATORS. All rights reserved.</p>
           <p>Ulwe, Navi Mumbai, Maharashtra</p>
         </div>
+        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row">
+          <p>Designed &amp; developed by <a href="https://tejovik.com" target="_blank" rel="noopener noreferrer" className="font-bold tracking-wide text-[#E6B93F] transition hover:text-white">TejoVik</a></p>
+          <a href="https://tejovik.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 transition hover:text-[#E6B93F]">tejovik.com <ArrowUpRight size={13} /></a>
+        </div>
       </div>
     </footer>
   );
