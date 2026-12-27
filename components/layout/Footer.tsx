@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
@@ -13,30 +14,35 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-primary-blue-dark text-white">
-      <div className="container-custom py-14 sm:py-16">
-        <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.4fr_.8fr_1.2fr]">
+    <footer className="relative overflow-hidden bg-[#07162F] text-white">
+      <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-[#D4A017]/10" />
+      <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-[#D4A017]/10" />
+      <div className="container-custom relative py-14 sm:py-16">
+        <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-[1.35fr_.75fr_1.2fr]">
           <div>
-            <Link href="/" className="inline-flex flex-col border-l-2 border-primary-red pl-4" aria-label="DEV ELEVATORS home">
-              <span className="text-3xl font-black tracking-widest">DEV</span>
-              <span className="text-xl font-extrabold tracking-[.22em]">ELEVATORS</span>
-              <span className="mt-2 text-[9px] font-semibold tracking-[.14em] text-slate-400">LIFT CONTRACTORS</span>
+            <Link href="/" aria-label="DEV ELEVATORS home" className="inline-flex items-center gap-3">
+              <Image src="/images/logo/dev-elevator-icon.png" alt="" width={72} height={72} className="h-14 w-14 object-contain" />
+              <span className="flex flex-col leading-none">
+                <span className="text-2xl font-black tracking-[.08em]">DEV</span>
+                <span className="mt-1 text-sm font-extrabold tracking-[.15em]">ELEVATORS</span>
+                <span className="mt-2 text-[8px] font-semibold tracking-[.16em] text-slate-400">ELEVATING PEOPLE &amp; SPACES</span>
+              </span>
             </Link>
             <p className="mt-6 max-w-md text-sm leading-7 text-slate-300">{siteConfig.descriptor}</p>
-            <p className="mt-3 max-w-md text-sm leading-7 text-slate-400">{siteConfig.serviceStrip}</p>
+            <p className="mt-3 max-w-md text-xs font-semibold leading-6 tracking-wide text-[#D9B653]">{siteConfig.serviceStrip}</p>
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-primary-red">Explore</h2>
+            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-[#E6B93F]">Explore</h2>
             <ul className="mt-6 space-y-3">
-              {quickLinks.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex items-center gap-2 text-sm text-slate-300 transition hover:text-primary-red"><ArrowUpRight size={15}/>{link.label}</Link></li>)}
+              {quickLinks.map((link) => <li key={link.href}><Link href={link.href} className="inline-flex items-center gap-2 text-sm text-slate-300 transition hover:text-[#E6B93F]"><ArrowUpRight size={15}/>{link.label}</Link></li>)}
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-primary-red">Contact DEV ELEVATORS</h2>
+            <h2 className="text-sm font-bold uppercase tracking-[.18em] text-[#E6B93F]">Contact DEV ELEVATORS</h2>
             <div className="mt-6 space-y-5 text-sm text-slate-300">
-              <a className="flex items-start gap-3 hover:text-white" href={`tel:${siteConfig.phoneRaw}`}><Phone size={18} className="mt-0.5 shrink-0 text-primary-red"/><span>{siteConfig.phone}<br/>{siteConfig.alternatePhone}</span></a>
-              <a className="flex items-start gap-3 hover:text-white" href={`mailto:${siteConfig.email}`}><Mail size={18} className="mt-0.5 shrink-0 text-primary-red"/>{siteConfig.email}</a>
-              <a className="flex items-start gap-3 hover:text-white" href={siteConfig.mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={18} className="mt-0.5 shrink-0 text-primary-red"/><span>{siteConfig.address}</span></a>
+              <a className="flex items-start gap-3 transition hover:text-white" href={`tel:${siteConfig.phoneRaw}`}><Phone size={18} className="mt-0.5 shrink-0 text-[#D4A017]"/><span>{siteConfig.phone}<br/>{siteConfig.alternatePhone}</span></a>
+              <a className="flex items-start gap-3 transition hover:text-white" href={`mailto:${siteConfig.email}`}><Mail size={18} className="mt-0.5 shrink-0 text-[#D4A017]"/>{siteConfig.email}</a>
+              <a className="flex items-start gap-3 transition hover:text-white" href={siteConfig.mapUrl} target="_blank" rel="noopener noreferrer"><MapPin size={18} className="mt-0.5 shrink-0 text-[#D4A017]"/><span>{siteConfig.address}</span></a>
             </div>
           </div>
         </div>

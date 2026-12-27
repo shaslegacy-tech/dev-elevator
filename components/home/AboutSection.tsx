@@ -1,171 +1,65 @@
 import Image from "next/image";
 import Link from "next/link";
-
-import {
-  ArrowRight,
-  Award,
-  Headphones,
-  ShieldCheck,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, ShieldCheck, Wrench, Settings } from "lucide-react";
 
 const features = [
-  {
-    icon: ShieldCheck,
-    title: "Safety First",
-    description:
-      "Reliable elevator solutions designed with safety, quality and smooth operation in mind.",
-  },
-  {
-    icon: Award,
-    title: "Quality Focused",
-    description:
-      "Premium components and professional workmanship for long-lasting performance.",
-  },
-  {
-    icon: Wrench,
-    title: "Expert Service",
-    description:
-      "Professional installation, modernization and maintenance support for your elevators.",
-  },
+  { icon: ShieldCheck, title: "Safety-focused solutions", description: "Lift solutions planned with safety, quality and dependable operation in mind." },
+  { icon: Wrench, title: "Installation & renovation", description: "New lift installation and renovation services for a range of building requirements." },
+  { icon: Settings, title: "Maintenance & modernization", description: "Ongoing maintenance and modernization solutions to support elevator performance." },
 ];
 
-const stats = [
-  { value: "01", label: "Passenger & Home Lifts" },
-  { value: "02", label: "Goods & Hospital Lifts" },
-  { value: "03", label: "Installation & Renovation" },
-  { value: "04", label: "AMC & Maintenance" },
-];
+const serviceTypes = ["Passenger Lifts", "Home Lifts", "Goods Lifts", "Hospital Lifts"];
 
 export default function AboutSection() {
   return (
     <>
-      {/* =====================================
-          ABOUT SECTION
-      ===================================== */}
-      <section className="py-16 md:py-20 lg:py-24 bg-white">
-        <div className="container-custom grid items-center gap-14 lg:grid-cols-2 lg:gap-20 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          {/* LEFT - IMAGE */}
+      <section className="bg-white py-16 md:py-20 lg:py-24">
+        <div className="container-custom mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-6 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            {/* Red decorative block */}
-            <div className="absolute -left-5 -top-5 hidden h-28 w-28 bg-primary-red lg:block" />
-
-            {/* Image */}
-            <div className="relative z-10 overflow-hidden rounded-lg">
-              <Image
-                src="/images/about/elevator-about.jpeg"
-                alt="Dev Elevator professional elevator solutions"
-                width={800}
-                height={950}
-                className="h-[520px] w-full object-cover"
-              />
-
-              {/* Experience badge */}
-              <div className="absolute bottom-0 left-0 bg-primary-blue px-8 py-6 text-white shadow-xl">
-                <div className="text-4xl font-extrabold">
-                  Lift
-                </div>
-
-                <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-100">
-                  Solutions
-                </div>
+            <div className="absolute -left-4 -top-4 hidden h-28 w-28 border-l-4 border-t-4 border-[#D4A017] lg:block" />
+            <div className="relative z-10 overflow-hidden border border-[#E6E8EB]">
+              <Image src="/images/about/elevator-about.jpeg" alt="Modern elevator installation" width={800} height={950} className="h-[420px] w-full object-cover sm:h-[520px]" />
+              <div className="absolute bottom-0 left-0 bg-[#0B1F44] px-7 py-5 text-white">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#E6B93F]">DEV ELEVATORS</p>
+                <p className="mt-1 text-xl font-extrabold">Elevating People & Spaces</p>
               </div>
             </div>
-
-            {/* Bottom accent */}
-            <div className="absolute -bottom-5 -right-5 hidden h-28 w-28 border-[10px] border-primary-red lg:block" />
+            <div className="absolute -bottom-4 -right-4 hidden h-24 w-24 border-b-4 border-r-4 border-[#D4A017] lg:block" />
           </div>
 
-          {/* RIGHT - CONTENT */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-12 bg-primary-red" />
-
-              <p className="section-eyebrow text-primary-red">
-                About Dev Elevator
-              </p>
+              <span className="h-px w-12 bg-[#D4A017]" />
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9A6E08]">About DEV ELEVATORS</p>
             </div>
-            <h2 className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl leading-tight text-primary-blue">
-              Engineering Better
-              <br />
-
-              <span className="text-slate-800">
-                Vertical Mobility.
-              </span>
+            <h2 className="mt-6 text-3xl font-extrabold leading-tight text-[#0B1F44] sm:text-4xl md:text-5xl">
+              Complete Lift Solutions
+              <br /><span className="text-[#9A6E08]">For Modern Spaces.</span>
             </h2>
-
-            <p className="mt-7 leading-8 text-slate-600">
-              Dev Elevator provides reliable elevator solutions for
-              residential, commercial and industrial buildings. Our focus
-              is simple — deliver safe, efficient and dependable vertical
-              transportation solutions built around customer requirements.
+            <p className="mt-7 leading-8 text-[#596273]">
+              DEV ELEVATORS provides lift installation, renovation and maintenance services for passenger, home, goods and hospital lifts. We work around each building’s requirements to support practical, dependable vertical mobility.
             </p>
-
-            <p className="mt-5 leading-8 text-slate-600">
-              From new elevator installation to modernization, maintenance
-              and professional support, our team works to ensure smooth
-              operation and long-term reliability.
+            <p className="mt-5 leading-8 text-[#596273]">
+              From selecting a suitable lift solution to installation and ongoing maintenance, our focus is on professional service and reliable operation.
             </p>
-
-            {/* Features */}
             <div className="mt-9 space-y-6">
-              {features.map((feature) => {
-                const Icon = feature.icon;
-
-                return (
-                  <div
-                    key={feature.title}
-                    className="flex gap-5"
-                  >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-red-50 text-primary-red">
-                      <Icon size={24} />
-                    </div>
-
-                    <div>
-                      <h3 className="font-bold text-primary-blue">
-                        {feature.title}
-                      </h3>
-
-                      <p className="mt-1 text-sm leading-6 text-slate-600">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+              {features.map(({ icon: Icon, title, description }) => (
+                <div key={title} className="flex gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#D4A017]/40 bg-[#D4A017]/10 text-[#9A6E08]"><Icon size={23} /></div>
+                  <div><h3 className="font-extrabold text-[#0B1F44]">{title}</h3><p className="mt-1 text-sm leading-6 text-[#596273]">{description}</p></div>
+                </div>
+              ))}
             </div>
-
-            {/* CTA */}
-            <Link
-              href="/about"
-              className="mt-10 inline-flex items-center gap-3 font-bold text-primary-red transition hover:gap-4"
-            >
-              Discover More About Us
-              <ArrowRight size={19} />
-            </Link>
+            <Link href="/about" className="mt-9 inline-flex items-center gap-3 font-extrabold text-[#9A6E08] transition hover:gap-4">Discover More About Us <ArrowRight size={18} /></Link>
           </div>
         </div>
       </section>
-
-      {/* =====================================
-          STATISTICS SECTION
-      ===================================== */}
-      <section className="bg-primary-blue py-16 md:py-20 lg:py-24">
-        <div className="container-custom grid divide-y divide-white/15 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="py-12 text-center text-white"
-            >
-              <div className="text-4xl font-extrabold md:text-5xl">
-                {stat.value}
-              </div>
-
-              <div className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-blue-200">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+      <section className="bg-[#0B1F44] py-10 md:py-12">
+        <div className="container-custom mx-auto max-w-7xl px-5 sm:px-6">
+          <p className="text-center text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B93F]">Elevator Categories</p>
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {serviceTypes.map((service) => <div key={service} className="border border-white/15 bg-white/[0.04] px-4 py-5 text-center text-sm font-bold text-white"><span className="text-[#E6B93F]">◆</span><p className="mt-2">{service}</p></div>)}
+          </div>
         </div>
       </section>
     </>
