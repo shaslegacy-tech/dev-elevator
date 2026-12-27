@@ -188,7 +188,7 @@ export default function Header() {
 
                         {active && (
                           <span
-                            className={`absolute left-0 h-[3px] w-full bg-primary-red transition-all duration-300 ${
+                            className={`absolute left-0 h-[3px] w-full bg-[#D4A017] transition-all duration-300 ${
                               scrolled ? "bottom-3" : "bottom-5"
                             }`}
                           />
@@ -205,13 +205,13 @@ export default function Header() {
                       >
                         {/* Dropdown Header */}
                         <div className="border-b border-slate-100 px-6 py-5">
-                          <p className="text-xs font-bold tracking-[0.18em] text-primary-red">
+                          <p className="text-xs font-bold tracking-[0.18em] text-[#A97908]">
                             OUR ELEVATOR SOLUTIONS
                           </p>
 
                           <Link
                             href="/products"
-                            className="mt-2 inline-flex text-base font-bold text-primary-blue-dark transition hover:text-primary-red"
+                            className="mt-2 inline-flex text-base font-bold text-[#0B1F44] transition hover:text-[#A97908]"
                           >
                             View All Products →
                           </Link>
@@ -229,8 +229,8 @@ export default function Header() {
                                 href={`/products/${product.slug}`}
                                 className={`group flex items-center justify-between px-6 py-3 text-sm font-semibold transition ${
                                   productActive
-                                    ? "bg-slate-50 text-primary-red"
-                                    : "text-slate-700 hover:bg-slate-50 hover:pl-7 hover:text-primary-red"
+                                    ? "bg-slate-50 text-[#A97908]"
+                                    : "text-slate-700 hover:bg-slate-50 hover:pl-7 hover:text-[#A97908]"
                                 }`}
                               >
                                 <span>{product.title}</span>
@@ -244,7 +244,7 @@ export default function Header() {
                         </div>
 
                         {/* Bottom Accent */}
-                        <div className="h-1 w-full bg-primary-red" />
+                        <div className="h-1 w-full bg-[#D4A017]" />
                       </div>
                     </div>
                   );
@@ -257,15 +257,15 @@ export default function Header() {
                     href={link.href}
                     className={`relative flex h-full items-center whitespace-nowrap text-[13px] font-bold tracking-[0.02em] transition ${
                       active
-                        ? "text-primary-red"
-                        : "text-slate-700 hover:text-primary-red"
+                        ? "text-[#A97908]"
+                        : "text-slate-700 hover:text-[#A97908]"
                     }`}
                   >
                     {link.label}
 
                     {active && (
                       <span
-                        className={`absolute left-0 h-[3px] w-full bg-primary-red transition-all duration-300 ${
+                        className={`absolute left-0 h-[3px] w-full bg-[#D4A017] transition-all duration-300 ${
                           scrolled ? "bottom-3" : "bottom-5"
                         }`}
                       />
@@ -289,7 +289,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary-blue shadow-sm transition hover:border-[#D4A017] hover:text-[#9A6E08] 2xl:hidden"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-[#0B1F44] shadow-sm transition hover:border-[#D4A017] hover:text-[#9A6E08] 2xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
