@@ -31,22 +31,10 @@ const features = [
 ];
 
 const stats = [
-  {
-    value: "500+",
-    label: "Projects Completed",
-  },
-  {
-    value: "10+",
-    label: "Years of Experience",
-  },
-  {
-    value: "24/7",
-    label: "Support Available",
-  },
-  {
-    value: "100%",
-    label: "Customer Commitment",
-  },
+  { value: "01", label: "Passenger & Home Lifts" },
+  { value: "02", label: "Goods & Hospital Lifts" },
+  { value: "03", label: "Installation & Renovation" },
+  { value: "04", label: "AMC & Maintenance" },
 ];
 
 export default function AboutSection() {
@@ -75,11 +63,11 @@ export default function AboutSection() {
               {/* Experience badge */}
               <div className="absolute bottom-0 left-0 bg-primary-blue px-8 py-6 text-white shadow-xl">
                 <div className="text-4xl font-extrabold">
-                  10+
+                  Lift
                 </div>
 
                 <div className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-100">
-                  Years Experience
+                  Solutions
                 </div>
               </div>
             </div>
