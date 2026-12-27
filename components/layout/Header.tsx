@@ -101,20 +101,20 @@ export default function Header() {
     >
       {/* TOP BAR */}
         <div
-          className={`overflow-hidden bg-primary-blue-dark text-white transition-[max-height,opacity,transform] duration-500 ease-in-out ${
+          className={`overflow-hidden bg-gradient-to-r from-[#08172a] via-[#102b4a] to-[#08172a] text-white transition-[max-height,opacity,transform] duration-500 ease-in-out ${
             scrolled
               ? "max-h-0 -translate-y-1 opacity-0"
               : "max-h-12 translate-y-0 opacity-100"
           }`}
         >
-        <div className="container-custom flex h-11 items-center justify-between sm:h-12">
+        <div className="container-custom flex h-11 items-center justify-between gap-4 sm:h-12">
           {/* Contact */}
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
             <a
               href={`tel:${siteConfig.phoneRaw}`}
-              className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-200 transition hover:text-white sm:text-sm"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-wide text-white/90 transition hover:text-[#dfc58f] sm:text-sm"
             >
-              <Phone size={16} />
+              <Phone size={15} className="text-[#c5a15b]" />
               <span>{siteConfig.phone}</span>
             </a>
 
@@ -122,14 +122,14 @@ export default function Header() {
 
             <a
               href={`mailto:${siteConfig.email}`}
-              className="hidden items-center gap-2 text-sm text-slate-200 transition hover:text-white md:flex"
+              className="hidden items-center gap-2 text-xs font-medium tracking-wide text-white/75 transition hover:text-white lg:flex"
             >
-              <Mail size={17} />
+              <Mail size={15} className="text-[#c5a15b]" />
               <span>{siteConfig.email}</span>
             </a>
           </div>
 
-          <div className="hidden items-center gap-2 text-xs font-semibold tracking-wide text-primary-red sm:flex">
+          <div className="hidden items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[#dfc58f] lg:flex">
             {siteConfig.serviceStrip}
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function Header() {
           className={`container-custom flex items-center gap-5 transition-[height] duration-500 ease-in-out ${
             scrolled
               ? "h-[72px] md:h-[76px] xl:h-[82px]"
-              : "h-[78px] md:h-[88px] xl:h-[100px]"
+              : "h-[76px] md:h-[86px] xl:h-[94px]"
           }`}
         >
           {/* Logo */}
@@ -280,7 +280,7 @@ export default function Header() {
           {/* Desktop CTA */}
           <Link
             href="/contact"
-            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-primary-red px-5 text-[12px] font-bold text-white shadow-md transition hover:bg-primary-red-dark hover:shadow-lg 2xl:flex"
+            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[#c5a15b] bg-[#0b1b31] px-5 text-[11px] font-extrabold tracking-[0.1em] text-white shadow-sm transition hover:bg-[#17385d] hover:shadow-lg 2xl:flex"
           >
             <FileText size={17} />
             GET A QUOTE
@@ -290,7 +290,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-slate-200 text-primary-blue transition hover:border-primary-red hover:text-primary-red xl:hidden"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#d9dee7] bg-white text-primary-blue transition hover:border-[#c5a15b] hover:text-[#a7833f] xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
