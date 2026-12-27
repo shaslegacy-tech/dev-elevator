@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Elevator Types & Lift Solutions in Navi Mumbai",
+  description: "Explore passenger, home, goods, hospital, MRL and hydraulic elevator solutions from DEV ELEVATORS in Ulwe, Navi Mumbai.",
+  alternates: { canonical: "/products" },
+  openGraph: { title: "Elevator Types & Lift Solutions in Navi Mumbai", description: "Explore passenger, home, goods, hospital, MRL and hydraulic elevator solutions from DEV ELEVATORS in Ulwe, Navi Mumbai.", type: "website" },
+};
+
 import Image from "next/image";
 import Link from "next/link";
 import {

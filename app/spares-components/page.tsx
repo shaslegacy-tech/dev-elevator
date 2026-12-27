@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Elevator Spares & Components in Navi Mumbai",
+  description: "Enquire about elevator control panels, doors, traction, safety parts, electrical components, cables, sensors and cabin components from DEV ELEVATORS.",
+  alternates: { canonical: "/spares-components" },
+  openGraph: { title: "Elevator Spares & Components in Navi Mumbai", description: "Enquire about elevator control panels, doors, traction, safety parts, electrical components, cables, sensors and cabin components from DEV ELEVATORS.", type: "website" },
+};
+
 import Link from "next/link";
 import {
   ArrowRight,
