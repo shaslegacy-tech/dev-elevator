@@ -101,7 +101,7 @@ export default function Header() {
     >
       {/* TOP BAR */}
         <div
-          className={`overflow-hidden bg-gradient-to-r from-[#08172a] via-[#102b4a] to-[#08172a] text-white transition-[max-height,opacity,transform] duration-500 ease-in-out ${
+          className={`overflow-hidden bg-gradient-to-r from-[#07162F] via-[#0B1F44] to-[#07162F] text-white transition-[max-height,opacity,transform] duration-500 ease-in-out ${
             scrolled
               ? "max-h-0 -translate-y-1 opacity-0"
               : "max-h-12 translate-y-0 opacity-100"
@@ -112,9 +112,9 @@ export default function Header() {
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
             <a
               href={`tel:${siteConfig.phoneRaw}`}
-              className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-wide text-white/90 transition hover:text-[#dfc58f] sm:text-sm"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-wide text-white/90 transition hover:text-[#E6B93F] sm:text-sm"
             >
-              <Phone size={15} className="text-[#c5a15b]" />
+              <Phone size={15} className="text-[#D4A017]" />
               <span>{siteConfig.phone}</span>
             </a>
 
@@ -124,12 +124,12 @@ export default function Header() {
               href={`mailto:${siteConfig.email}`}
               className="hidden items-center gap-2 text-xs font-medium tracking-wide text-white/75 transition hover:text-white lg:flex"
             >
-              <Mail size={15} className="text-[#c5a15b]" />
+              <Mail size={15} className="text-[#D4A017]" />
               <span>{siteConfig.email}</span>
             </a>
           </div>
 
-          <div className="hidden items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[#dfc58f] lg:flex">
+          <div className="hidden items-center gap-2 text-[10px] font-bold tracking-[0.12em] text-[#E6B93F] lg:flex">
             {siteConfig.serviceStrip}
           </div>
         </div>
@@ -280,7 +280,7 @@ export default function Header() {
           {/* Desktop CTA */}
           <Link
             href="/contact"
-            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[#c5a15b] bg-[#0b1b31] px-5 text-[11px] font-extrabold tracking-[0.1em] text-white shadow-sm transition hover:bg-[#17385d] hover:shadow-lg 2xl:flex"
+            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[#D4A017] bg-[#D4A017] px-5 text-[11px] font-extrabold tracking-[0.1em] text-[#0B1F44] shadow-sm transition hover:bg-[#E6B93F] hover:shadow-lg 2xl:flex"
           >
             <FileText size={17} />
             GET A QUOTE
@@ -290,7 +290,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#d9dee7] bg-white text-primary-blue transition hover:border-[#c5a15b] hover:text-[#a7833f] xl:hidden"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#E6E8EB] bg-white text-primary-blue transition hover:border-[#D4A017] hover:text-[#9A6E08] xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
@@ -434,7 +434,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-5 flex h-12 items-center justify-center gap-2 rounded-md bg-primary-red px-6 text-sm font-bold text-white transition hover:bg-primary-red-dark"
+                className="mt-5 flex h-12 items-center justify-center gap-2 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]"
               >
                 <FileText size={18} />
                 GET A QUOTE
