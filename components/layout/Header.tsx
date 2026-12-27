@@ -311,78 +311,54 @@ export default function Header() {
           <div
             className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white shadow-[0_20px_50px_rgba(7,22,47,0.18)] 2xl:hidden ${scrolled ? "top-[68px]" : "top-[124px]"}`}
           >
-            <nav className="container-custom flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+24px)] pt-4">
-              <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-4">
-                <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#A97908]">MENU</span>
-                <span className="text-[10px] font-semibold tracking-[0.12em] text-slate-400">DEV ELEVATORS</span>
-              </div>
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                if (link.dropdown) {
-                  return (
-                    <div key={link.href} className="border-b border-slate-100">
-                      <div className="flex items-center gap-3">
-                        <Link
-                          href={link.href}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`flex-1 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}
-                        >
-                          {link.label}
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setMobileProductsOpen((previous) => !previous)}
-                          aria-label="Toggle product submenu"
-                          aria-expanded={mobileProductsOpen}
-                          className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-amber-50 hover:text-[#A97908]"
-                        >
-                          <ChevronDown size={19} className={`transition-transform duration-200 ${mobileProductsOpen ? "rotate-180" : ""}`} />
-                        </button>
-                      </div>
-                      {mobileProductsOpen && (
-                        <div className="mb-3 ml-3 border-l-2 border-[#D4A017] pl-3">
-                          <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="block rounded-md bg-slate-50 px-4 py-3 text-xs font-extrabold tracking-wide text-[#0B1F44]">
-                            VIEW ALL PRODUCTS
-                          </Link>
-                          {featuredProducts.map((product) => (
-                            <Link
-                              key={product.slug}
-                              href={`/products/${product.slug}`}
-                              onClick={() => { setMobileMenuOpen(false); setMobileProductsOpen(false); }}
-                              className="block border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-600 transition hover:text-[#A97908]"
-                            >
-                              {product.title}
+            <div className="container-custom flex h-full min-h-0 flex-col">
+              <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pt-4">
+                <div className="mb-3 flex shrink-0 items-center justify-between border-b border-slate-100 pb-4">
+                  <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#A97908]">MENU</span>
+                  <span className="text-[10px] font-semibold tracking-[0.12em] text-slate-400">DEV ELEVATORS</span>
+                </div>
+                <nav aria-label="Mobile navigation" className="shrink-0">
+                  {navLinks.map((link) => {
+                    const active = isActive(link.href);
+                    if (link.dropdown) {
+                      return (
+                        <div key={link.href} className="border-b border-slate-100">
+                          <div className="flex items-center gap-3">
+                            <Link href={link.href} onClick={() => setMobileMenuOpen(false)} className={`flex-1 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}>
+                              {link.label}
                             </Link>
-                          ))}
+                            <button type="button" onClick={() => setMobileProductsOpen((previous) => !previous)} aria-label="Toggle product submenu" aria-expanded={mobileProductsOpen} className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-amber-50 hover:text-[#A97908]">
+                              <ChevronDown size={19} className={`transition-transform duration-200 ${mobileProductsOpen ? "rotate-180" : ""}`} />
+                            </button>
+                          </div>
+                          {mobileProductsOpen && (
+                            <div className="mb-3 ml-3 border-l-2 border-[#D4A017] pl-3">
+                              <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="block rounded-md bg-slate-50 px-4 py-3 text-xs font-extrabold tracking-wide text-[#0B1F44]">VIEW ALL PRODUCTS</Link>
+                              {featuredProducts.map((product) => (
+                                <Link key={product.slug} href={`/products/${product.slug}`} onClick={() => { setMobileMenuOpen(false); setMobileProductsOpen(false); }} className="block border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-600 transition hover:text-[#A97908]">{product.title}</Link>
+                              ))}
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </div>
-                  );
-                }
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between border-b border-slate-100 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}
-                  >
-                    {link.label}
-                    {active && <span className="h-1.5 w-1.5 rounded-full bg-[#D4A017]" />}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-6 mb-2 flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#E6B93F] px-6 text-sm font-extrabold tracking-[0.08em] text-[#0B1F44] shadow-[0_8px_22px_rgba(212,160,23,0.22)] transition hover:-translate-y-0.5"
-              >
-                <FileText size={18} />
-                GET A QUOTE
-              </Link>
-              <div className="mt-4 shrink-0 pt-4 text-center text-[10px] font-semibold tracking-[0.12em] text-slate-400">
-                ELEVATING PEOPLE &amp; SPACES
+                      );
+                    }
+                    return (
+                      <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)} className={`flex items-center justify-between border-b border-slate-100 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}>
+                        {link.label}
+                        {active && <span className="h-1.5 w-1.5 rounded-full bg-[#D4A017]" />}
+                      </Link>
+                    );
+                  })}
+                </nav>
+                <div className="shrink-0 pb-5 pt-5 text-center text-[10px] font-semibold tracking-[0.12em] text-slate-400">ELEVATING PEOPLE &amp; SPACES</div>
               </div>
-            </nav>
+              <div className="shrink-0 border-t border-slate-100 bg-white px-0 pb-[calc(env(safe-area-inset-bottom)+14px)] pt-3">
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#E6B93F] px-6 text-sm font-extrabold tracking-[0.08em] text-[#0B1F44] shadow-[0_8px_22px_rgba(212,160,23,0.18)] transition hover:-translate-y-0.5">
+                  <FileText size={18} />
+                  GET A QUOTE
+                </Link>
+              </div>
+            </div>
           </div>
         </>
       )}
