@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";\nimport { siteConfig } from "@/data/site";
+import { useState } from "react";
+import { siteConfig } from "@/data/site";
 import Image from "next/image";
 import Link from "next/link";
 import {
