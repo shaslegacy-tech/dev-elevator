@@ -43,9 +43,9 @@ export default function MaintenanceSection() {
           {/* Left Content */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-12 bg-primary-red" />
+              <span className="h-px w-12 bg-[#D4A017]" />
 
-              <p className="section-eyebrow text-primary-red">
+              <p className="section-eyebrow text-[#E6B93F]">
                 Maintenance & Support
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function MaintenanceSection() {
 
             <p className="mt-6 max-w-xl leading-8 text-slate-300">
               From routine inspections to modernization and professional
-              support, Dev Elevator helps keep your vertical transportation
+              support, DEV ELEVATORS helps keep your vertical transportation
               systems safe, reliable and efficient.
             </p>
 
@@ -75,7 +75,7 @@ export default function MaintenanceSection() {
                     key={service.title}
                     className="flex gap-4"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-primary-red">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-[#E6B93F]">
                       <Icon size={20} />
                     </div>
 
@@ -96,7 +96,7 @@ export default function MaintenanceSection() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="mt-10 inline-flex items-center gap-3 bg-primary-red px-7 py-4 font-bold text-white transition duration-300 hover:bg-red-700"
+              className="mt-10 inline-flex items-center gap-3 bg-[#D4A017] px-7 py-4 font-bold text-[#0B1F44] transition duration-300 hover:bg-[#E6B93F]"
             >
               Get Maintenance Support
 
@@ -107,7 +107,7 @@ export default function MaintenanceSection() {
           {/* Right Image */}
           <div className="relative">
             {/* Decorative red border */}
-            <div className="absolute -right-5 -top-5 h-full w-full border-r-4 border-t-4 border-primary-red" />
+            <div className="absolute -right-5 -top-5 h-full w-full border-r-4 border-t-4 border-[#D4A017]" />
 
             <div className="relative h-[520px] overflow-hidden">
               <Image
@@ -121,13 +121,13 @@ export default function MaintenanceSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-primary-blue/70 via-transparent to-transparent" />
 
               {/* Experience Badge */}
-              <div className="absolute bottom-0 left-0 bg-primary-red px-8 py-6">
+              <div className="absolute bottom-0 left-0 bg-[#D4A017] px-8 py-6">
                 <p className="text-3xl font-extrabold text-white">
                   24/7
                 </p>
 
                 <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-white/80">
-                  Service Support
+                  Maintenance
                 </p>
               </div>
             </div>
@@ -137,11 +137,11 @@ export default function MaintenanceSection() {
               <div className="flex items-center gap-3">
                 <CheckCircle2
                   size={24}
-                  className="text-primary-red"
+                  className="text-[#E6B93F]"
                 />
 
                 <div>
-                  <p className="font-bold text-primary-blue">
+                  <p className="font-bold text-[#0B1F44]">
                     Reliable Service
                   </p>
 
