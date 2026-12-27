@@ -58,12 +58,12 @@ export default function WhyChooseSection() {
           {/* Left Image Section */}
           <div className="relative">
             {/* Red Accent */}
-            <div className="absolute -left-5 -top-5 h-28 w-28 border-l-[5px] border-t-[5px] border-primary-red" />
+            <div className="absolute -left-5 -top-5 h-28 w-28 border-l-[5px] border-t-[5px] border-[#D4A017]" />
 
             <div className="relative overflow-hidden rounded-lg">
               <Image
                 src="/images/why-choose-us.jpeg"
-                alt="Dev Elevator professional service"
+                alt="DEV ELEVATORS professional service"
                 width={800}
                 height={900}
                 className="h-[560px] w-full object-cover"
@@ -73,25 +73,25 @@ export default function WhyChooseSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-primary-blue/70 via-transparent to-transparent" />
 
               {/* Experience Card */}
-              <div className="absolute bottom-0 left-0 bg-primary-red px-8 py-7 text-white">
-                <p className="text-4xl font-extrabold">10+</p>
+              <div className="absolute bottom-0 left-0 bg-[#D4A017] px-8 py-7 text-white">
+                <p className="text-4xl font-extrabold">Lift</p>
 
                 <p className="mt-1 text-xs font-bold uppercase tracking-[0.25em] text-white/80">
-                  Years Experience
+                  Solutions
                 </p>
               </div>
             </div>
 
             {/* Bottom Right Accent */}
-            <div className="absolute -bottom-5 -right-5 h-28 w-28 border-b-[5px] border-r-[5px] border-primary-red" />
+            <div className="absolute -bottom-5 -right-5 h-28 w-28 border-b-[5px] border-r-[5px] border-[#D4A017]" />
           </div>
 
           {/* Right Content */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-12 bg-primary-red" />
+              <span className="h-px w-12 bg-[#D4A017]" />
 
-              <p className="section-eyebrow text-red-400">
+              <p className="section-eyebrow text-[#E6B93F]">
                 Why Choose Us
               </p>
             </div>
@@ -103,7 +103,7 @@ export default function WhyChooseSection() {
             </h2>
 
             <p className="mt-6 max-w-xl leading-8 text-slate-300">
-              At Dev Elevator, we combine quality products, professional
+              At DEV ELEVATORS, we combine quality products, professional
               expertise and dependable service to deliver elevator solutions
               that customers can trust for years.
             </p>
@@ -116,7 +116,7 @@ export default function WhyChooseSection() {
                 return (
                   <div key={feature.title} className="group">
                     <div className="flex gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-primary-red transition duration-300 group-hover:bg-primary-red group-hover:text-white">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-white/10 bg-white/5 text-[#E6B93F] transition duration-300 group-hover:bg-[#D4A017] group-hover:text-white">
                         <Icon size={22} strokeWidth={1.8} />
                       </div>
 
@@ -138,7 +138,7 @@ export default function WhyChooseSection() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold text-white transition duration-300 hover:bg-red-700"
+              className="mt-8 inline-flex items-center gap-3 bg-[#D4A017] px-7 py-4 text-sm font-bold text-white transition duration-300 hover:bg-[#E6B93F]"
             >
               Get a Free Consultation
 
