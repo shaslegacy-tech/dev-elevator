@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 190" role="img" aria-labelledby="title desc">
+  <title id="title">DEV ELEVATORS</title>
+  <desc id="desc">Navy, metallic gold and silver elevator emblem with the tagline Elevating People and Spaces.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".28" stop-color="#d4a017"/><stop offset=".62" stop-color="#a96b08"/><stop offset="1" stop-color="#f6d477"/></linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#cbd2dc"/><stop offset="1" stop-color="#8793a3"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173b64"/><stop offset="1" stop-color="#071b34"/></linearGradient>
+  </defs>
+  <g transform="translate(12 8)">
+    <path d="M190 16 222 0v96h-32zM230 0l34 22v74h-34zM274 25l33 20v51h-33z" fill="url(#gold)"/>
+    <path d="M25 118 92 82h52l-89 49c-18 10-14 27 9 30l214 0-25 25H54C-1 186-18 143 25 118Z" fill="url(#gold)"/>
+    <path d="M91 58h113c44 0 72 22 72 57 0 25-14 43-40 54h-37c26-14 39-29 39-49 0-19-15-31-39-31h-77l-42 91H39z" fill="url(#silver)"/>
+    <path d="M147 96h49v85h-12v-72h-25v72h-12z" fill="url(#navy)" stroke="#d5dde8" stroke-width="2"/>
+    <path d="m171 111 12 16h-24zM171 164l-12-16h24z" fill="url(#silver)"/>
+    <path d="M226 107h74l-12 13h-74zM219 132h67l-11 12h-67z" fill="url(#gold)"/>
+  </g>
+  <path d="M342 25v133" stroke="#d4a017" stroke-width="2"/>
+  <g font-family="Montserrat, Arial, sans-serif" fill="#0b1f44">
+    <text x="378" y="91" font-size="78" font-weight="800" letter-spacing="2">DEV</text>
+    <text x="378" y="151" font-size="55" font-weight="800" letter-spacing="5">ELEVATORS</text>
+    <text x="382" y="181" font-size="17" font-weight="600" letter-spacing="5" fill="#465563">ELEVATING PEOPLE &amp; SPACES</text>
+  </g>
+  <path d="M382 188h75M780 188h75" stroke="url(#gold)" stroke-width="4"/>
+</svg>
