@@ -11,7 +11,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with DEV ELEVATORS on WhatsApp"
-      className="group fixed bottom-6 right-6 z-50 flex items-center gap-3"
+      className="floating-whatsapp group fixed bottom-6 right-6 z-50 flex items-center gap-3"
     >
       <span className="hidden bg-primary-blue-dark px-4 py-2.5 text-xs font-bold tracking-wide text-white opacity-0 shadow-lg transition duration-300 group-hover:opacity-100 md:block">
         CHAT WITH US
