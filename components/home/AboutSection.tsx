@@ -48,20 +48,20 @@ export default function AboutSection() {
           {/* LEFT - IMAGE */}
           <div className="relative">
             {/* Red decorative block */}
-            <div className="absolute -left-5 -top-5 hidden h-28 w-28 bg-primary-red lg:block" />
+            <div className="absolute -left-5 -top-5 hidden h-28 w-28 bg-[#D4A017] lg:block" />
 
             {/* Image */}
-            <div className="relative z-10 overflow-hidden rounded-lg">
+            <div className="relative z-10 overflow-hidden rounded-sm">
               <Image
                 src="/images/about/elevator-about.jpeg"
-                alt="Dev Elevator professional elevator solutions"
+                alt="DEV ELEVATORS professional elevator solutions"
                 width={800}
                 height={950}
                 className="h-[520px] w-full object-cover"
               />
 
               {/* Experience badge */}
-              <div className="absolute bottom-0 left-0 bg-primary-blue px-8 py-6 text-white shadow-xl">
+              <div className="absolute bottom-0 left-0 bg-[#0B1F44] px-8 py-6 text-white shadow-xl">
                 <div className="text-4xl font-extrabold">
                   Lift
                 </div>
@@ -73,19 +73,19 @@ export default function AboutSection() {
             </div>
 
             {/* Bottom accent */}
-            <div className="absolute -bottom-5 -right-5 hidden h-28 w-28 border-[10px] border-primary-red lg:block" />
+            <div className="absolute -bottom-5 -right-5 hidden h-28 w-28 border-[10px] border-[#D4A017] lg:block" />
           </div>
 
           {/* RIGHT - CONTENT */}
           <div>
             <div className="flex items-center gap-3">
-              <span className="h-px w-12 bg-primary-red" />
+              <span className="h-px w-12 bg-[#D4A017]" />
 
-              <p className="section-eyebrow text-primary-red">
-                About Dev Elevator
+              <p className="section-eyebrow text-[#9A6E08]">
+                About DEV ELEVATORS
               </p>
             </div>
-            <h2 className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl leading-tight text-primary-blue">
+            <h2 className="mt-6 text-3xl font-bold sm:text-4xl md:text-5xl leading-tight text-[#0B1F44]">
               Engineering Better
               <br />
 
@@ -95,7 +95,7 @@ export default function AboutSection() {
             </h2>
 
             <p className="mt-7 leading-8 text-slate-600">
-              Dev Elevator provides reliable elevator solutions for
+              DEV ELEVATORS provides reliable elevator solutions for
               residential, commercial and industrial buildings. Our focus
               is simple — deliver safe, efficient and dependable vertical
               transportation solutions built around customer requirements.
@@ -117,12 +117,12 @@ export default function AboutSection() {
                     key={feature.title}
                     className="flex gap-5"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-red-50 text-primary-red">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-[#D4A017]/10 text-[#9A6E08]">
                       <Icon size={24} />
                     </div>
 
                     <div>
-                      <h3 className="font-bold text-primary-blue">
+                      <h3 className="font-bold text-[#0B1F44]">
                         {feature.title}
                       </h3>
 
@@ -138,7 +138,7 @@ export default function AboutSection() {
             {/* CTA */}
             <Link
               href="/about"
-              className="mt-10 inline-flex items-center gap-3 font-bold text-primary-red transition hover:gap-4"
+              className="mt-10 inline-flex items-center gap-3 font-bold text-[#9A6E08] transition hover:gap-4"
             >
               Discover More About Us
               <ArrowRight size={19} />
@@ -150,7 +150,7 @@ export default function AboutSection() {
       {/* =====================================
           STATISTICS SECTION
       ===================================== */}
-      <section className="bg-primary-blue py-16 md:py-20 lg:py-24">
+      <section className="bg-[#0B1F44] py-16 md:py-20 lg:py-24">
         <div className="container-custom grid divide-y divide-white/15 md:grid-cols-2 md:divide-x md:divide-y-0 lg:grid-cols-4 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           {stats.map((stat) => (
             <div
@@ -161,7 +161,7 @@ export default function AboutSection() {
                 {stat.value}
               </div>
 
-              <div className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-blue-200">
+              <div className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[#E6B93F]">
                 {stat.label}
               </div>
             </div>
