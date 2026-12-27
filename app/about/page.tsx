@@ -41,7 +41,7 @@ export default function AboutPage() {
             <span className="h-px w-12 bg-primary-red" />
 
             <p className="section-eyebrow text-primary-red">
-              ABOUT DEV ELEVATOR
+              ABOUT DEV ELEVATORS
             </p>
           </div>
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
 
           {/* Description */}
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Dev Elevator delivers reliable, safe and modern vertical mobility
+            DEV ELEVATORSS delivers reliable, safe and modern vertical mobility
             solutions designed for residential, commercial, healthcare and
             industrial spaces.
           </p>
@@ -99,7 +99,7 @@ export default function AboutPage() {
               <div className="relative min-h-[420px] overflow-hidden md:min-h-[520px]">
                 <Image
                   src="/images/about/about-company.png"
-                  alt="Dev Elevator professional elevator solutions"
+                  alt="DEV ELEVATORSS professional elevator solutions"
                   fill
                   className="object-cover"
                 />
@@ -108,11 +108,11 @@ export default function AboutPage() {
               {/* Experience Badge */}
               <div className="absolute -bottom-6 -right-3 hidden bg-primary-red px-7 py-6 text-white shadow-xl md:block lg:-right-6">
                 <div className="text-3xl font-extrabold">
-                  10+
+                  Lift
                 </div>
 
                 <div className="mt-1 text-xs font-semibold tracking-wide text-white/90">
-                  YEARS OF EXPERIENCE
+                  LIFT SOLUTIONS
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
               {/* Description */}
               <p className="mt-6 text-base leading-8 text-slate-600">
-                Dev Elevator delivers reliable and modern elevator solutions
+                DEV ELEVATORSS delivers reliable and modern elevator solutions
                 designed to meet the needs of residential, commercial,
                 healthcare and industrial buildings.
               </p>
@@ -202,7 +202,7 @@ export default function AboutPage() {
       </section>
       {/* =====================================================
             PHASE 2 — STEP 1.3
-            OUR STORY / EXPERIENCE
+            OUR APPROACH
         ===================================================== */}
         <section className="bg-[#f6f8fb] py-16 md:py-20 lg:py-24">
         <div className="container-custom">
@@ -230,7 +230,7 @@ export default function AboutPage() {
 
                 {/* Content */}
                 <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600">
-                Over the years, Dev Elevator has grown with a clear focus on
+                Over the years, DEV ELEVATORSS has grown with a clear focus on
                 delivering dependable vertical mobility solutions that meet the
                 evolving needs of modern buildings.
                 </p>
@@ -246,21 +246,21 @@ export default function AboutPage() {
                 <div className="mt-10 grid max-w-xl grid-cols-2 gap-8 border-t border-slate-200 pt-8">
                 <div>
                     <div className="text-4xl font-extrabold text-primary-blue">
-                    10+
+                    Lift
                     </div>
 
                     <p className="mt-2 text-sm font-medium text-slate-500">
-                    Years of Industry Experience
+                    Lift Categories
                     </p>
                 </div>
 
                 <div>
                     <div className="text-4xl font-extrabold text-primary-blue">
-                    50+
+                    Service
                     </div>
 
                     <p className="mt-2 text-sm font-medium text-slate-500">
-                    Successful Installations
+                    Service Capabilities
                     </p>
                 </div>
                 </div>
@@ -271,16 +271,16 @@ export default function AboutPage() {
                 <div className="bg-primary-blue p-8 md:p-10 lg:p-12">
 
                 <p className="text-xs font-bold tracking-[0.22em] text-primary-red">
-                    EXPERIENCE THAT MATTERS
+                    SOLUTIONS THAT MATTER
                 </p>
 
                 <div className="mt-8">
                     <span className="block text-7xl font-extrabold leading-none text-white md:text-8xl">
-                    10+
+                    Lift
                     </span>
 
                     <p className="mt-4 text-lg font-semibold text-white">
-                    Years of Experience
+                    Installation & Maintenance
                     </p>
 
                     <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
@@ -295,7 +295,7 @@ export default function AboutPage() {
                 <div className="mt-8 grid grid-cols-2 gap-6">
                     <div>
                     <span className="block text-2xl font-bold text-white">
-                        300+
+                        Multiple
                     </span>
 
                     <span className="mt-1 block text-xs uppercase tracking-wide text-slate-400">
@@ -305,7 +305,7 @@ export default function AboutPage() {
 
                     <div>
                     <span className="block text-2xl font-bold text-white">
-                        250+
+                        Multiple
                     </span>
 
                     <span className="mt-1 block text-xs uppercase tracking-wide text-slate-400">
@@ -407,7 +407,7 @@ export default function AboutPage() {
                 </h3>
 
                 <p className="relative mt-6 max-w-xl text-base leading-8 text-slate-600">
-                We envision Dev Elevator as a trusted name in modern vertical mobility,
+                We envision DEV ELEVATORSS as a trusted name in modern vertical mobility,
                 recognized for dependable solutions, innovation and exceptional
                 customer service.
                 </p>
@@ -424,7 +424,7 @@ export default function AboutPage() {
         </div>
         </section>
 
-        {/* STEP 1.5 — WHY CHOOSE DEV ELEVATOR */}
+        {/* STEP 1.5 — WHY CHOOSE DEV ELEVATORS */}
         <section className="bg-white py-20 md:py-28">
         <div className="container-custom">
             <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -453,7 +453,7 @@ export default function AboutPage() {
                 {/* Description */}
                 <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
                 Choosing the right elevator partner means choosing long-term safety,
-                reliability and peace of mind. At Dev Elevator, we combine technical
+                reliability and peace of mind. At DEV ELEVATORSS, we combine technical
                 expertise with dependable service to deliver solutions you can trust.
                 </p>
 

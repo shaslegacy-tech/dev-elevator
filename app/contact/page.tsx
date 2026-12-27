@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState } from "react";\nimport { siteConfig } from "@/data/site";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -24,8 +24,8 @@ export default function ContactPage() {
             title: "Call Us",
             description:
             "Speak directly with our team about your elevator requirements.",
-            value: "+91 99206 62059",
-            href: "tel:+919920662059",
+            value: siteConfig.phone,
+            href: `tel:${siteConfig.phoneRaw}`,
             icon: Phone,
             primary: true,
         },
@@ -34,22 +34,22 @@ export default function ContactPage() {
             description:
             "Send us your enquiry and get quick assistance from our team.",
             value: "Chat With Us",
-            href: "https://wa.me/919920662059",
+            href: `https://wa.me/${siteConfig.whatsapp}`,
             icon: MessageCircle,
         },
         {
             title: "Email Us",
             description:
             "Share your project or service requirements with us by email.",
-            value: "info@develevator.com",
-            href: "mailto:info@develevator.com",
+            value: siteConfig.email,
+            href: `mailto:${siteConfig.email}`,
             icon: Mail,
         },
         {
             title: "Visit Us",
             description:
             "Visit our office and discuss your elevator requirements with us.",
-            value: "Office No. 02, Jawahar Nehru Tower, Ground Floor, A-Block, Sector 19B, Ulwe, Navi Mumbai 410206",
+            value: siteConfig.address,
             href: "#location",
             icon: MapPin,
         },
@@ -124,7 +124,7 @@ export default function ContactPage() {
         {/* Background Image */}
         <Image
           src="/images/contact/contact-hero.png"
-          alt="Contact DEV ELEVATOR for elevator solutions"
+          alt="Contact DEV ELEVATORS for elevator solutions"
           fill
           priority
           className="object-cover"
@@ -564,7 +564,7 @@ export default function ContactPage() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex w-full items-center justify-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.15em] text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.15em] text-[#0B1F44] transition hover:bg-primary-red-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
                         {isSubmitting ? "SENDING..." : "SEND ENQUIRY"}
 
@@ -668,7 +668,7 @@ export default function ContactPage() {
                     </h3>
 
                     <p className="mt-2 max-w-sm text-sm leading-7 text-slate-300">
-                        DEV ELEVATOR
+                        DEV ELEVATORS
                         <br />
                         Bamandongri, Sector 19B,
                         <br />
@@ -700,10 +700,10 @@ export default function ContactPage() {
 
                 {/* Directions Button */}
                 <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=18.971815,73.0250312"
+                    href={siteConfig.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-10 inline-flex items-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-red-700"
+                    className="mt-10 inline-flex items-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-primary-red-dark"
                 >
                     GET DIRECTIONS
 
@@ -715,8 +715,8 @@ export default function ContactPage() {
             {/* RIGHT: GOOGLE MAP */}
             <div className="relative min-h-[500px] overflow-hidden border border-slate-200 bg-slate-200">
                 <iframe
-                title="DEV ELEVATOR Office Location"
-                src="https://www.google.com/maps?q=18.971815,73.0250312&z=17&output=embed"
+                title="DEV ELEVATORS Office Location"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(siteConfig.address)}&z=16&output=embed`}
                 className="absolute inset-0 h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -732,7 +732,7 @@ export default function ContactPage() {
 
                     <div>
                     <p className="text-xs font-bold tracking-[0.15em] text-primary-red">
-                        DEV ELEVATOR
+                        DEV ELEVATORS
                     </p>
 
                     <p className="mt-1 text-sm font-semibold text-primary-blue-dark">
@@ -801,8 +801,8 @@ export default function ContactPage() {
                 {/* CTA Buttons */}
                 <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
                 <a
-                    href="tel:+919920662059"
-                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-red-700"
+                    href={`tel:${siteConfig.phoneRaw}`}
+                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-primary-red-dark"
                 >
                     CALL OUR TEAM
 
@@ -810,7 +810,7 @@ export default function ContactPage() {
                 </a>
 
                 <a
-                    href="https://wa.me/919920662059"
+                    href={`https://wa.me/${siteConfig.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-w-[230px] items-center justify-center gap-3 border border-primary-blue-dark/20 bg-white px-8 py-4 text-sm font-bold tracking-[0.12em] text-primary-blue-dark transition hover:border-primary-red hover:text-primary-red"
