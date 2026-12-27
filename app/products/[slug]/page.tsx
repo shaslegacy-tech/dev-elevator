@@ -104,7 +104,7 @@ export default async function ProductDetailPage({
                 <div className="mt-10 flex flex-wrap gap-4">
                     <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center bg-[#D4A017] px-7 py-4 text-sm font-bold uppercase tracking-wider text-white transition hover:opacity-90"
+                    className="inline-flex items-center justify-center bg-[#D4A017] px-7 py-4 text-sm font-bold uppercase tracking-wider text-[#0B1F44] transition hover:opacity-90"
                     >
                     Get a Quote
                     </Link>
@@ -194,7 +194,7 @@ export default async function ProductDetailPage({
                 </p>
 
                 <p className="mt-5 text-base leading-8 text-slate-500">
-                Every Dev Elevator solution is designed with a focus on safety,
+                Every DEV ELEVATORS solution is designed with a focus on safety,
                 smooth performance and long-term reliability. Our team works
                 closely with each client to understand the building requirements
                 and provide a solution that fits the space and intended usage.
@@ -318,50 +318,6 @@ export default async function ProductDetailPage({
             </div>
         </div>
         </section>
-
-        {product.specifications && product.specifications.length > 0 && (
-            <section className="bg-[#0B1F44] py-20 lg:py-28">
-                <div className="container-custom">
-                {/* Section Heading */}
-                <div className="max-w-2xl">
-                    <div className="flex items-center gap-3">
-                    <span className="h-px w-12 bg-[#D4A017]" />
-
-                    <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#9A6E08]">
-                        Technical Details
-                    </span>
-                    </div>
-
-                    <h2 className="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl">
-                    Product Specifications
-                    </h2>
-
-                    <p className="mt-6 text-lg leading-8 text-slate-300">
-                    Key technical specifications designed to help you understand
-                    the performance and suitability of this elevator solution.
-                    </p>
-                </div>
-
-                {/* Specifications Grid */}
-                <div className="mt-14 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-                    {product.specifications.map((specification) => (
-                    <div
-                        key={specification.label}
-                        className="bg-[#0B1F44] p-8 transition duration-300 hover:bg-white/5"
-                    >
-                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A6E08]">
-                        {specification.label}
-                        </p>
-
-                        <p className="mt-4 text-xl font-semibold leading-relaxed text-white">
-                        {specification.value}
-                        </p>
-                    </div>
-                    ))}
-                </div>
-                </div>
-            </section>
-        )}
 
         <section className="bg-white py-20 lg:py-28">
             <div className="container-custom">
