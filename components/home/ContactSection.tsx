@@ -1,244 +1,49 @@
-import React from "react";
-import {
-  ArrowRight,
-  Clock3,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { siteConfig } from "@/data/site";
 
-const ContactSection = () => {
+const contactItems = [
+  { icon: Phone, label: "Call our team", value: siteConfig.phone, href: `tel:${siteConfig.phoneRaw}` },
+  { icon: Phone, label: "Alternate number", value: siteConfig.alternatePhone, href: `tel:${siteConfig.alternatePhoneRaw}` },
+  { icon: Mail, label: "Email enquiries", value: siteConfig.email, href: `mailto:${siteConfig.email}` },
+  { icon: MapPin, label: "Office location", value: siteConfig.address, href: siteConfig.mapUrl },
+];
+
+export default function ContactSection() {
+  const whatsapp = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent("Hello DEV ELEVATORS, I would like to enquire about your lift services.")}`;
   return (
-    <section className="bg-slate-50 py-16 md:py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
-        <div className="mb-14 text-center">
-          <div className="mb-4 flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-red-600" />
-
-            <span className="text-xs font-bold tracking-[0.22em] text-red-600">
-              GET IN TOUCH
-            </span>
-
-            <span className="h-px w-12 bg-red-600" />
-          </div>
-
-          <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl leading-tight text-[#243d63]">
-            Ready to Elevate Your Building?
-            <br />
-            Let&apos;s Discuss Your Requirements.
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-500">
-            Get in touch with our team for expert guidance, professional
-            elevator solutions and a customized quote for your project.
-          </p>
+    <section className="bg-slate-50 py-16 md:py-24">
+      <div className="container-custom">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <p className="text-xs font-extrabold tracking-[.22em] text-primary-red">GET IN TOUCH</p>
+          <h2 className="mt-4 text-3xl font-extrabold leading-tight text-primary-blue-dark sm:text-4xl md:text-5xl">Let’s Discuss Your Lift Requirements.</h2>
+          <p className="mt-5 text-base leading-8 text-slate-600">Speak with DEV ELEVATORS for lift installation, renovation, AMC and maintenance services in Ulwe and Navi Mumbai.</p>
         </div>
-
-        {/* Content */}
-        <div className="grid items-stretch overflow-hidden lg:grid-cols-[0.85fr_1.15fr]">
-
-          {/* Left Contact Information */}
-          <div className="flex flex-col bg-[#243d63] p-8 text-white md:p-10 lg:p-12">
-
-            <p className="text-xs font-bold tracking-[0.2em] text-red-500">
-              CONTACT INFORMATION
-            </p>
-
-            <h3 className="mt-4 text-3xl font-bold leading-tight">
-              Let&apos;s Start a Conversation.
-            </h3>
-
-            <p className="mt-5 max-w-md leading-7 text-slate-300">
-              Whether you need a new elevator installation, modernization or
-              reliable maintenance support, our team is ready to help.
-            </p>
-
-            {/* Contact Items */}
-            <div className="mt-10 space-y-7">
-
-              {/* Phone */}
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-white/10">
-                  <Phone size={20} className="text-red-500" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-white">
-                    Call Us
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-300">
-                    +91 XXXXX XXXXX
-                  </p>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-white/10">
-                  <Mail size={20} className="text-red-500" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-white">
-                    Email Us
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-300">
-                    info@develevator.com
-                  </p>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-white/10">
-                  <MapPin size={20} className="text-red-500" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-white">
-                    Visit Us
-                  </p>
-
-                  <p className="mt-1 max-w-xs text-sm leading-6 text-slate-300">
-                    Your Office Address,
-                    <br />
-                    City, State, India
-                  </p>
-                </div>
-              </div>
-
-              {/* Working Hours */}
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-white/10">
-                  <Clock3 size={20} className="text-red-500" />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-white">
-                    Working Hours
-                  </p>
-
-                  <p className="mt-1 text-sm text-slate-300">
-                    Mon - Sat: 9:00 AM - 6:00 PM
-                  </p>
-                </div>
-              </div>
-
+        <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]">
+          <div className="bg-primary-blue-dark p-8 text-white md:p-10">
+            <p className="text-xs font-bold tracking-[.2em] text-primary-red">CONTACT DETAILS</p>
+            <h3 className="mt-4 text-2xl font-bold">We’re ready to help.</h3>
+            <div className="mt-8 space-y-6">
+              {contactItems.map(({icon: Icon,label,value,href}) => (
+                <a key={label} href={href} target={label === "Office location" ? "_blank" : undefined} rel={label === "Office location" ? "noopener noreferrer" : undefined} className="flex gap-4 text-slate-200 transition hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/15 bg-white/5 text-primary-red"><Icon size={19}/></span>
+                  <span><span className="block text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span><span className="mt-1 block text-sm leading-6">{value}</span></span>
+                </a>
+              ))}
             </div>
           </div>
-
-          {/* Right Quote Form */}
-          <div className="bg-white p-8 shadow-sm md:p-10 lg:p-12">
-
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-red-600">
-                REQUEST A QUOTE
-              </p>
-
-              <h3 className="mt-3 text-3xl font-bold text-[#243d63]">
-                Tell Us About Your Project
-              </h3>
-
-              <p className="mt-3 text-sm leading-6 text-slate-500">
-                Fill out the form and our team will get back to you shortly.
-              </p>
+          <div className="flex flex-col justify-center border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+            <p className="text-xs font-bold tracking-[.2em] text-primary-red">HOW CAN WE ASSIST?</p>
+            <h3 className="mt-4 text-3xl font-bold text-primary-blue-dark">Tell us what your building needs.</h3>
+            <p className="mt-5 max-w-xl leading-8 text-slate-600">Contact us directly by phone, email or WhatsApp. Share your lift type, location and service requirement so our team can understand your enquiry.</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-3 bg-primary-red px-6 text-sm font-extrabold text-primary-blue-dark transition hover:bg-primary-red-dark">Enquire on WhatsApp <ArrowRight size={17}/></a>
+              <Link href="/contact" className="inline-flex min-h-12 items-center border border-primary-blue px-6 text-sm font-bold text-primary-blue transition hover:bg-primary-blue hover:text-white">Contact page</Link>
             </div>
-
-            <form className="mt-8 space-y-5">
-
-              {/* Name + Phone */}
-              <div className="grid gap-5 md:grid-cols-2">
-
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#243d63]">
-                    Full Name
-                  </label>
-
-                  <input
-                    type="text"
-                    placeholder="Enter your name"
-                    className="w-full border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-red-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-[#243d63]">
-                    Phone Number
-                  </label>
-
-                  <input
-                    type="tel"
-                    placeholder="Enter phone number"
-                    className="w-full border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-red-500"
-                  />
-                </div>
-
-              </div>
-
-              {/* Email */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-[#243d63]">
-                  Email Address
-                </label>
-
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-red-500"
-                />
-              </div>
-
-              {/* Service */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-[#243d63]">
-                  Service Required
-                </label>
-
-                <select className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-500 outline-none transition focus:border-red-500">
-                  <option value="">Select a service</option>
-                  <option>New Elevator Installation</option>
-                  <option>Elevator Modernization</option>
-                  <option>Maintenance & Support</option>
-                  <option>Home Elevator</option>
-                  <option>Hospital Elevator</option>
-                  <option>Goods Elevator</option>
-                </select>
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-[#243d63]">
-                  Project Details
-                </label>
-
-                <textarea
-                  rows={5}
-                  placeholder="Tell us about your project requirements..."
-                  className="w-full resize-none border border-slate-200 px-4 py-3.5 text-sm outline-none transition focus:border-red-500"
-                />
-              </div>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-3 bg-red-600 px-6 py-4 text-sm font-bold text-white transition hover:bg-red-700"
-              >
-                Request a Free Quote
-
-                <ArrowRight size={18} />
-              </button>
-
-            </form>
+            <p className="mt-8 border-t border-slate-100 pt-6 text-xs font-semibold tracking-[.13em] text-slate-500">{siteConfig.serviceStrip}</p>
           </div>
-
         </div>
       </div>
     </section>
   );
-};
-
-export default ContactSection;
+}
