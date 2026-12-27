@@ -3,20 +3,20 @@ import Link from "next/link";
 
 export default function Logo() {
   return (
-    <Link href="/" aria-label="DEV ELEVATORS home" className="flex shrink-0 items-center gap-3">
+    <Link
+      href="/"
+      aria-label="DEV ELEVATORS home"
+      className="flex min-w-0 shrink-0 items-center"
+    >
       <Image
-        src="/images/logo/dev-elevator-icon.png"
-        alt="DEV ELEVATORS emblem"
-        width={74}
-        height={74}
+        src="/images/logo/dev-elevators-brand.svg"
+        alt="DEV ELEVATORS — Elevating People & Spaces"
+        width={460}
+        height={95}
         priority
-        className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+        sizes="(max-width: 640px) 245px, (max-width: 1024px) 290px, 330px"
+        className="h-auto w-[238px] sm:w-[270px] lg:w-[300px] xl:w-[320px]"
       />
-      <span className="flex flex-col leading-none">
-        <span className="text-[25px] font-black tracking-[0.04em] text-primary-blue sm:text-[29px]">DEV</span>
-        <span className="mt-1 text-[17px] font-extrabold tracking-[0.18em] text-primary-blue sm:text-[19px]">ELEVATORS</span>
-        <span className="mt-2 hidden text-[8px] font-semibold tracking-[0.13em] text-slate-500 sm:block">LIFT CONTRACTORS</span>
-      </span>
     </Link>
   );
 }
