@@ -802,7 +802,7 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
                 <a
                     href={`tel:${siteConfig.phoneRaw}`}
-                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-red-700"
+                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-primary-red-dark"
                 >
                     CALL OUR TEAM
 
