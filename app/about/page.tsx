@@ -202,7 +202,7 @@ export default function AboutPage() {
       </section>
       {/* =====================================================
             PHASE 2 — STEP 1.3
-            OUR STORY / EXPERIENCE
+            OUR APPROACH
         ===================================================== */}
         <section className="bg-[#f6f8fb] py-16 md:py-20 lg:py-24">
         <div className="container-custom">
@@ -305,7 +305,7 @@ export default function AboutPage() {
 
                     <div>
                     <span className="block text-2xl font-bold text-white">
-                        2Service
+                        Multiple
                     </span>
 
                     <span className="mt-1 block text-xs uppercase tracking-wide text-slate-400">
