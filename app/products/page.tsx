@@ -670,7 +670,7 @@ export default function ProductsPage() {
                     <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
                         <Link
                         href="/contact"
-                        className="inline-flex min-h-14 items-center justify-center bg-primary-red px-8 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-[#B8860B]"
+                        className="inline-flex min-h-14 items-center justify-center bg-primary-red px-8 text-sm font-bold uppercase tracking-wider text-[#0B1F44] transition hover:bg-[#B8860B]"
                         >
                         Get a Quote
                         </Link>
