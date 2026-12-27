@@ -1,443 +1,159 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  Cable,
+  CheckCircle2,
+  ChevronRight,
+  CircuitBoard,
+  Cog,
+  DoorOpen,
+  Gauge,
+  Layers3,
+  ShieldCheck,
+  Wrench,
+  Zap,
+} from "lucide-react";
+import { siteConfig } from "@/data/site";
+
+const categories = [
+  { number: "01", title: "Control Panels", description: "Control equipment and panel components for elevator operating systems.", icon: CircuitBoard },
+  { number: "02", title: "Elevator Doors", description: "Door systems, operators and related components for elevator access.", icon: DoorOpen },
+  { number: "03", title: "Traction & Drive", description: "Drive and traction-related components used in elevator systems.", icon: Cog },
+  { number: "04", title: "Safety Components", description: "Safety-related parts that form an important part of elevator systems.", icon: ShieldCheck },
+  { number: "05", title: "Electrical Components", description: "Electrical parts, wiring and control-related components for lift systems.", icon: Zap },
+  { number: "06", title: "Cables & Suspension", description: "Cables and suspension-related components for applicable elevator systems.", icon: Cable },
+  { number: "07", title: "Sensors & Switches", description: "Switches and sensing components used in elevator control and operation.", icon: Gauge },
+  { number: "08", title: "Cabin & Interior", description: "Cabin finishes, fixtures and interior accessories for elevator spaces.", icon: Layers3 },
+  { number: "09", title: "General Spares", description: "Other replacement parts and components based on equipment requirements.", icon: Wrench },
+];
+
+const selectionSteps = [
+  "Share the elevator make, model and system details, if available.",
+  "Describe the component or replacement part you need.",
+  "Provide a photo or existing part reference where possible.",
+  "Confirm compatibility and availability with the team before ordering.",
+];
 
 export default function SparesComponentsPage() {
+  const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent("Hello DEV ELEVATORS, I would like to enquire about elevator spares and components.")}`;
+
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-primary-blue-dark py-24 md:py-32">
-        {/* Top Accent */}
-        <div className="absolute left-0 top-0 h-1 w-32 bg-primary-red" />
-
-        {/* Decorative Elements */}
-        <div className="absolute -right-20 top-0 h-64 w-64 rounded-full border border-white/5" />
-        <div className="absolute right-0 top-24 h-40 w-40 border border-white/5 bg-white/[0.02]" />
-
+    <main className="bg-white">
+      <section className="relative isolate overflow-hidden bg-[#07162F] py-20 sm:py-24 lg:py-28">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border border-white/10" />
+        <div className="absolute -right-10 top-16 h-56 w-56 rounded-full border border-[#D4A017]/20" />
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#A9790A] via-[#F3D47B] to-[#A9790A]" />
         <div className="container-custom relative z-10">
-          {/* Breadcrumb */}
-          <div className="mb-16 flex items-center gap-3 text-sm text-slate-400">
-            <Link
-              href="/"
-              className="transition hover:text-white"
-            >
-              Home
-            </Link>
-
-            <span>/</span>
-
-            <span className="text-white">
-              Spares & Components
-            </span>
+          <div className="mb-12 flex items-center gap-2 text-xs font-semibold text-slate-300 sm:mb-16">
+            <Link href="/" className="transition hover:text-[#E6B93F]">Home</Link>
+            <ChevronRight size={14} />
+            <span className="text-[#E6B93F]">Spares &amp; Components</span>
           </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            {/* Left Content */}
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
             <div>
-              <div className="mb-6 flex items-center gap-4">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                  RELIABLE COMPONENTS
-                </span>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-12 bg-[#D4A017]" />
+                <p className="text-xs font-extrabold tracking-[0.22em] text-[#E6B93F]">ELEVATOR SPARES &amp; COMPONENTS</p>
               </div>
-
-              <h1 className="max-w-4xl text-5xl font-bold leading-tight text-white md:text-6xl">
-                Quality Spares.
-                <br />
-
-                <span className="text-slate-300">
-                  Reliable Performance.
-                </span>
+              <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                The Right Components.{" "}
+                <span className="text-[#E6B93F]">The Right Support.</span>
               </h1>
-
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-300">
-                Quality elevator spare parts and components designed to
-                support safe operation, reliable performance and long-term
-                maintenance requirements.
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-lg sm:leading-8">
+                Explore elevator component categories and speak with our team
+                about replacement parts, compatibility and your equipment
+                requirements.
               </p>
-            </div>
-
-            {/* Right Info Card */}
-            <div className="border border-white/10 bg-white/[0.03] p-8 md:p-10">
-              <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                DEV ELEVATOR
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:-translate-y-0.5 hover:bg-[#E6B93F]">
+                  Enquire About Components <ArrowRight size={18} />
+                </Link>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-6 text-sm font-bold text-white transition hover:border-[#E6B93F] hover:text-[#E6B93F]">
+                  WhatsApp Enquiry
+                </a>
               </div>
-
-              <h2 className="mt-5 text-2xl font-bold leading-snug text-white">
-                Supporting Every Stage of Your Elevator&apos;s Lifecycle.
-              </h2>
-
-              <p className="mt-5 leading-7 text-slate-300">
-                From replacement parts to essential components, we help
-                maintain dependable elevator performance with reliable
-                solutions suited to your requirements.
-              </p>
-
-              <div className="mt-8 grid grid-cols-2 border-t border-white/10 pt-6">
-                <div>
-                  <div className="text-3xl font-bold text-white">
-                    Quality
-                  </div>
-
-                  <div className="mt-2 text-sm text-slate-400">
-                    Components
-                  </div>
-                </div>
-
-                <div className="border-l border-white/10 pl-6">
-                  <div className="text-3xl font-bold text-white">
-                    Reliable
-                  </div>
-
-                  <div className="mt-2 text-sm text-slate-400">
-                    Support
-                  </div>
-                </div>
+            </div>
+            <div className="border border-white/15 bg-white/[0.05] p-7 backdrop-blur-sm sm:p-9">
+              <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#D4A017] text-[#0B1F44]"><Cog size={25} /></div>
+              <p className="mt-6 text-xs font-extrabold tracking-[0.2em] text-[#E6B93F]">COMPONENT ASSISTANCE</p>
+              <h2 className="mt-3 text-2xl font-extrabold leading-snug text-white">Identify the part your lift needs.</h2>
+              <p className="mt-4 text-sm leading-7 text-slate-300">Share your elevator details and component requirement so the team can help you check the next steps.</p>
+              <div className="mt-7 grid grid-cols-2 gap-4 border-t border-white/15 pt-6">
+                <div><p className="text-sm font-extrabold text-white">Part enquiry</p><p className="mt-1 text-xs leading-5 text-slate-400">Describe the component</p></div>
+                <div className="border-l border-white/15 pl-5"><p className="text-sm font-extrabold text-white">Compatibility</p><p className="mt-1 text-xs leading-5 text-slate-400">Confirm before ordering</p></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Components Categories */}
-        <section className="bg-slate-50 py-20 md:py-28">
+      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
         <div className="container-custom">
-            
-            {/* Section Header */}
-            <div className="max-w-3xl">
-            <div className="mb-6 flex items-center gap-4">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                COMPONENT CATEGORIES
-                </span>
-            </div>
-
-            <h2 className="text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-                Essential Components.
-                <br />
-
-                <span className="text-slate-500">
-                Reliable Elevator Performance.
-                </span>
-            </h2>
-
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-                Explore a range of elevator components designed to support safe,
-                efficient and dependable operation across different elevator systems.
-            </p>
-            </div>
-
-            {/* Cards */}
-            <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            
-            {/* Card 01 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                01
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="flex items-center justify-center gap-3"><span className="h-px w-10 bg-[#D4A017]" /><p className="text-xs font-extrabold tracking-[0.2em] text-[#9A6E08]">COMPONENT CATEGORIES</p><span className="h-px w-10 bg-[#D4A017]" /></div>
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#0B1F44] sm:text-4xl lg:text-5xl">Explore Elevator <span className="text-[#9A6E08]">Spares &amp; Parts.</span></h2>
+            <p className="mt-5 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">Browse common component groups. The exact part, make, model and compatibility should be confirmed for each enquiry.</p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+            {categories.map(({ number, title, description, icon: Icon }) => (
+              <article key={number} className="group relative overflow-hidden border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D4A017]/70 hover:shadow-[0_16px_34px_rgba(11,31,68,.08)] sm:p-8">
+                <div className="flex items-start justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#0B1F44] text-[#E6B93F] transition group-hover:bg-[#D4A017] group-hover:text-[#0B1F44]"><Icon size={23} /></div>
+                  <span className="text-xs font-extrabold tracking-[0.18em] text-[#B88917]">{number}</span>
                 </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Control Panels
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Reliable elevator control systems designed to support smooth,
-                efficient and dependable operation.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            {/* Card 02 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                02
-                </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Elevator Doors
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Durable door systems and components designed for safe, smooth
-                and reliable elevator access.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            {/* Card 03 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                03
-                </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Traction & Drive
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Essential drive and traction components engineered for reliable
-                movement and efficient elevator performance.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            {/* Card 04 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                04
-                </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Safety Components
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Safety-focused components designed to support dependable
-                operation and passenger protection.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            {/* Card 05 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                05
-                </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Electrical Components
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Electrical parts and systems supporting efficient control,
-                operation and long-term reliability.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            {/* Card 06 */}
-            <div className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red hover:shadow-xl">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                06
-                </div>
-
-                <h3 className="mt-6 text-2xl font-bold text-primary-blue-dark">
-                Cabin & Interior
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-600">
-                Interior components and accessories designed to improve comfort,
-                appearance and everyday elevator usability.
-                </p>
-
-                <div className="mt-8 h-px w-full bg-slate-200 transition group-hover:bg-primary-red" />
-            </div>
-
-            </div>
+                <h3 className="mt-7 text-xl font-extrabold text-[#0B1F44]">{title}</h3>
+                <p className="mt-3 min-h-[72px] text-sm leading-7 text-[#647084]">{description}</p>
+                <Link href="/contact" className="mt-6 inline-flex items-center gap-2 border-t border-slate-200 pt-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[#9A6E08] transition hover:text-[#0B1F44]">
+                  Enquire <ArrowRight size={15} />
+                </Link>
+                <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#D4A017] transition-all duration-300 group-hover:w-full" />
+              </article>
+            ))}
+          </div>
         </div>
-        </section>
+      </section>
 
-        {/* Why Choose Our Components */}
-        <section className="relative overflow-hidden bg-primary-blue-dark py-20 md:py-28">
-        {/* Decorative Elements */}
-        <div className="absolute -right-24 top-0 h-72 w-72 rounded-full border border-white/5" />
-        <div className="absolute bottom-0 left-0 h-1 w-40 bg-primary-red" />
-
-        <div className="container-custom relative z-10">
-            <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-            
-            {/* Left Content */}
-            <div>
-                <div className="mb-6 flex items-center gap-4">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    WHY DEV ELEVATOR
-                </span>
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="container-custom grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-16">
+          <div>
+            <div className="flex items-center gap-3"><span className="h-px w-12 bg-[#D4A017]" /><p className="text-xs font-extrabold tracking-[0.2em] text-[#9A6E08]">HOW TO ENQUIRE</p></div>
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-[#0B1F44] sm:text-4xl lg:text-5xl">Help Us Identify the <span className="text-[#9A6E08]">Right Part.</span></h2>
+            <p className="mt-5 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">A few equipment details can make component identification easier. Send the information you have and our team can guide the enquiry.</p>
+            <Link href="/contact" className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-md bg-[#0B1F44] px-6 text-sm font-extrabold text-white transition hover:bg-[#173665]">Contact Our Team <ArrowRight size={18} /></Link>
+          </div>
+          <div className="border border-slate-200 bg-[#F7F8FA] p-6 sm:p-9">
+            <div className="space-y-5">
+              {selectionSteps.map((step, index) => (
+                <div key={step} className="flex items-start gap-4">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D4A017] text-xs font-extrabold text-[#0B1F44]">{index + 1}</span>
+                  <p className="pt-1 text-sm leading-7 text-[#435066]">{step}</p>
                 </div>
-
-                <h2 className="text-4xl font-bold leading-tight text-white md:text-5xl">
-                Built for
-                <br />
-
-                <span className="text-slate-300">
-                    Reliable Performance.
-                </span>
-                </h2>
-
-                <p className="mt-8 max-w-xl text-lg leading-8 text-slate-300">
-                Elevator performance depends on the quality and reliability of
-                every component. Our solutions are selected to support dependable
-                operation, efficient maintenance and long-term performance.
-                </p>
-
-                <p className="mt-5 max-w-xl leading-8 text-slate-400">
-                From essential replacement parts to critical elevator components,
-                we help you choose solutions suited to your equipment and
-                operational requirements.
-                </p>
-
-                {/* Small Stats */}
-                <div className="mt-10 grid max-w-md grid-cols-2 gap-8 border-t border-white/10 pt-8">
-                <div>
-                    <div className="text-4xl font-bold text-white">
-                    Quality
-                    </div>
-
-                    <p className="mt-2 text-sm text-slate-400">
-                    Components
-                    </p>
-                </div>
-
-                <div className="border-l border-white/10 pl-8">
-                    <div className="text-4xl font-bold text-white">
-                    Trusted
-                    </div>
-
-                    <p className="mt-2 text-sm text-slate-400">
-                    Support
-                    </p>
-                </div>
-                </div>
+              ))}
             </div>
-
-            {/* Benefits */}
-            <div className="grid gap-5 sm:grid-cols-2">
-                
-                {/* Benefit 01 */}
-                <div className="border border-white/10 bg-white/[0.03] p-7 transition hover:border-primary-red">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    01
-                </div>
-
-                <h3 className="mt-5 text-xl font-bold text-white">
-                    Reliable Quality
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                    Components selected to support dependable elevator operation
-                    and long-term performance.
-                </p>
-                </div>
-
-                {/* Benefit 02 */}
-                <div className="border border-white/10 bg-white/[0.03] p-7 transition hover:border-primary-red">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    02
-                </div>
-
-                <h3 className="mt-5 text-xl font-bold text-white">
-                    Technical Support
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                    Professional guidance to help identify suitable components
-                    for your elevator requirements.
-                </p>
-                </div>
-
-                {/* Benefit 03 */}
-                <div className="border border-white/10 bg-white/[0.03] p-7 transition hover:border-primary-red">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    03
-                </div>
-
-                <h3 className="mt-5 text-xl font-bold text-white">
-                    Maintenance Ready
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                    Practical component solutions designed to support efficient
-                    servicing and ongoing maintenance.
-                </p>
-                </div>
-
-                {/* Benefit 04 */}
-                <div className="border border-white/10 bg-white/[0.03] p-7 transition hover:border-primary-red">
-                <div className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    04
-                </div>
-
-                <h3 className="mt-5 text-xl font-bold text-white">
-                    Long-Term Reliability
-                </h3>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                    Dependable components and support focused on maintaining
-                    consistent performance over time.
-                </p>
-                </div>
-
+            <div className="mt-8 flex items-start gap-3 border-t border-slate-200 pt-6">
+              <CheckCircle2 size={19} className="mt-0.5 shrink-0 text-[#A9790A]" />
+              <p className="text-xs leading-6 text-slate-500">Availability, suitability, compatibility and commercial terms are confirmed individually after reviewing the component requirement.</p>
             </div>
-            </div>
+          </div>
         </div>
-        </section>
+      </section>
 
-        {/* Components Enquiry CTA */}
-        <section className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-24">
-        {/* Decorative top line */}
-        <div className="absolute left-0 top-0 h-1 w-40 bg-red-500" />
-
+      <section className="bg-[#0B1F44] py-16 sm:py-20">
         <div className="container-custom">
-            <div className="relative overflow-hidden border border-slate-200 bg-white px-8 py-12 shadow-sm md:px-14 lg:px-16 lg:py-16">
-            
-            {/* Decorative circle */}
-            <div className="absolute -right-12 -top-16 h-48 w-48 rounded-full border border-slate-200" />
-
-            {/* Decorative bottom-left circle */}
-            <div className="absolute -bottom-20 -left-16 h-40 w-40 rounded-full border border-slate-200" />
-
-            <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-                
-                {/* Left Content */}
-                <div>
-                <div className="mb-8 flex items-center gap-4">
-                    <span className="h-px w-12 bg-red-500" />
-
-                    <span className="text-xs font-bold tracking-[0.35em] text-red-500">
-                    NEED THE RIGHT COMPONENTS?
-                    </span>
-                </div>
-
-                <h2 className="max-w-3xl text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-                    Let&apos;s Find the Right Parts for
-                    <br />
-                    Your Elevator.
-                </h2>
-
-                <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600 md:text-lg">
-                    Speak with our team about your elevator requirements, replacement
-                    parts and component needs. We&apos;ll help you find reliable solutions
-                    suited to your system.
-                </p>
-                </div>
-
-                {/* Right Buttons */}
-                <div className="flex w-full flex-col gap-4 lg:w-56">
-                <a
-                    href="/contact"
-                    className="flex h-14 items-center justify-center bg-red-600 px-8 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-red-700"
-                >
-                    GET A QUOTE
-                </a>
-
-                <a
-                    href="/contact"
-                    className="flex h-14 items-center justify-center border border-primary-blue-dark/20 px-8 text-sm font-bold tracking-[0.12em] text-primary-blue-dark transition hover:border-red-500 hover:text-red-500"
-                >
-                    CONTACT US
-                </a>
-                </div>
-
+          <div className="flex flex-col items-start justify-between gap-7 border border-white/10 bg-white/[0.04] p-7 sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-[#E6B93F]">NEED A COMPONENT?</p>
+              <h2 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">Let’s discuss your elevator spare requirements.</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-300">Contact DEV ELEVATORS with your equipment details, part reference or a photo of the required component.</p>
+              <p className="mt-4 text-xs font-bold tracking-wide text-slate-400">{siteConfig.phone} · {siteConfig.email}</p>
             </div>
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]">Send Enquiry <ArrowRight size={17} /></Link>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center border border-white/30 px-6 text-sm font-bold text-white transition hover:border-[#E6B93F] hover:text-[#E6B93F]">WhatsApp Us</a>
             </div>
+          </div>
         </div>
-        </section>
-    </>
+      </section>
+    </main>
   );
 }

@@ -8,7 +8,6 @@ import {
 //   ArrowUpRight,
   CheckCircle2,
   ChevronRight,
-  Clock3,
   Headphones,
   Mail,
   MapPin,
@@ -132,13 +131,13 @@ export default function ContactPage() {
         />
 
         {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-primary-blue-dark/85" />
+        <div className="absolute inset-0 bg-[#0B1F44]/85" />
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/90 to-primary-blue-dark/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F44] via-[#0B1F44]/90 to-[#0B1F44]/45" />
 
         {/* Decorative Accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-40 bg-primary-red" />
+        <div className="absolute bottom-0 left-0 h-1 w-40 bg-[#D4A017]" />
 
         {/* Content */}
         <div className="container-custom relative z-10 flex min-h-[500px] flex-col justify-center py-24">
@@ -156,7 +155,7 @@ export default function ContactPage() {
               className="text-slate-500"
             />
 
-            <span className="text-primary-red">
+            <span className="text-[#D4A017]">
               Contact Us
             </span>
           </div>
@@ -166,9 +165,9 @@ export default function ContactPage() {
             <div>
               {/* Eyebrow */}
               <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
+                <span className="h-px w-12 bg-[#D4A017]" />
 
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
+                <span className="text-xs font-bold tracking-[0.25em] text-[#D4A017]">
                   GET IN TOUCH
                 </span>
               </div>
@@ -194,7 +193,7 @@ export default function ContactPage() {
             {/* Right Contact Info Card */}
             <div className="border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm md:p-8">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-primary-red text-white">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#D4A017] text-white">
                   <Headphones size={24} />
                 </div>
 
@@ -213,7 +212,7 @@ export default function ContactPage() {
               <div className="my-6 h-px bg-white/10" />
 
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 text-primary-red">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 text-[#D4A017]">
                   <MessageCircle size={23} />
                 </div>
 
@@ -236,22 +235,22 @@ export default function ContactPage() {
       {/* QUICK CONTACT OPTIONS */}
         <section className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-28">
         {/* Decorative Accent */}
-        <div className="absolute left-0 top-0 h-px w-40 bg-primary-red" />
+        <div className="absolute left-0 top-0 h-px w-40 bg-[#D4A017]" />
 
         <div className="container-custom relative z-10">
             {/* Section Heading */}
             <div className="mx-auto max-w-3xl text-center">
             <div className="flex items-center justify-center gap-4">
-                <span className="h-px w-10 bg-primary-red" />
+                <span className="h-px w-10 bg-[#D4A017]" />
 
-                <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
+                <span className="text-xs font-bold tracking-[0.3em] text-[#D4A017]">
                 CONTACT INFORMATION
                 </span>
 
-                <span className="h-px w-10 bg-primary-red" />
+                <span className="h-px w-10 bg-[#D4A017]" />
             </div>
 
-            <h2 className="mt-6 text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
+            <h2 className="mt-6 text-4xl font-bold leading-tight text-[#0B1F44] md:text-5xl">
                 Choose the Best Way
                 <br />
 
@@ -278,16 +277,16 @@ export default function ContactPage() {
                     href={option.href}
                     className={`group flex min-h-[280px] flex-col border p-7 transition duration-300 md:p-8 ${
                     option.primary
-                        ? "border-primary-blue-dark bg-primary-blue-dark"
-                        : "border-slate-200 bg-white hover:-translate-y-1 hover:border-primary-red/40 hover:shadow-xl"
+                        ? "border-[#0B1F44] bg-[#0B1F44]"
+                        : "border-slate-200 bg-white hover:-translate-y-1 hover:border-[#D4A017]/40 hover:shadow-xl"
                     }`}
                 >
                     {/* Icon */}
                     <div
                     className={`flex h-14 w-14 items-center justify-center transition ${
                         option.primary
-                        ? "bg-primary-red text-white"
-                        : "bg-[#F7F8FA] text-primary-blue-dark group-hover:bg-primary-red group-hover:text-white"
+                        ? "bg-[#D4A017] text-white"
+                        : "bg-[#F7F8FA] text-[#0B1F44] group-hover:bg-[#D4A017] group-hover:text-white"
                     }`}
                     >
                     <Icon size={25} strokeWidth={1.8} />
@@ -298,7 +297,7 @@ export default function ContactPage() {
                     className={`mt-7 text-xl font-bold ${
                         option.primary
                         ? "text-white"
-                        : "text-primary-blue-dark"
+                        : "text-[#0B1F44]"
                     }`}
                     >
                     {option.title}
@@ -319,7 +318,7 @@ export default function ContactPage() {
                     <div className="mt-auto pt-7">
                     <div
                         className={`mb-4 h-px w-10 transition-all duration-300 group-hover:w-16 ${
-                        option.primary ? "bg-primary-red" : "bg-primary-red"
+                        option.primary ? "bg-[#D4A017]" : "bg-[#D4A017]"
                         }`}
                     />
 
@@ -327,7 +326,7 @@ export default function ContactPage() {
                         className={`text-sm font-bold ${
                         option.primary
                             ? "text-white"
-                            : "text-primary-blue-dark group-hover:text-primary-red"
+                            : "text-[#0B1F44] group-hover:text-[#D4A017]"
                         }`}
                     >
                         {option.value}
@@ -345,7 +344,7 @@ export default function ContactPage() {
         <div className="container-custom">
             <div className="grid overflow-hidden border border-slate-200 lg:grid-cols-[0.9fr_1.1fr]">
             {/* LEFT INFORMATION PANEL */}
-            <div className="relative overflow-hidden bg-primary-blue-dark px-7 py-12 md:px-10 lg:px-14 lg:py-16">
+            <div className="relative overflow-hidden bg-[#0B1F44] px-7 py-12 md:px-10 lg:px-14 lg:py-16">
                 {/* Decorative Elements */}
                 <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/5" />
 
@@ -354,9 +353,9 @@ export default function ContactPage() {
                 <div className="relative z-10">
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3">
-                    <span className="h-px w-12 bg-primary-red" />
+                    <span className="h-px w-12 bg-[#D4A017]" />
 
-                    <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
+                    <span className="text-xs font-bold tracking-[0.25em] text-[#D4A017]">
                     SEND AN ENQUIRY
                     </span>
                 </div>
@@ -390,7 +389,7 @@ export default function ContactPage() {
                         key={item}
                         className="flex items-center gap-4"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary-red text-white">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#D4A017] text-white">
                         <CheckCircle2 size={18} />
                         </div>
 
@@ -403,7 +402,7 @@ export default function ContactPage() {
 
                 {/* Bottom Support */}
                 <div className="mt-12 border-t border-white/10 pt-8">
-                    <p className="text-xs font-bold tracking-[0.2em] text-primary-red">
+                    <p className="text-xs font-bold tracking-[0.2em] text-[#D4A017]">
                     NEED QUICK ASSISTANCE?
                     </p>
 
@@ -419,7 +418,7 @@ export default function ContactPage() {
                 {!submitted ? (
                 <>
                     <div>
-                    <h2 className="text-3xl font-bold text-primary-blue-dark md:text-4xl">
+                    <h2 className="text-3xl font-bold text-[#0B1F44] md:text-4xl">
                         Send Us a Message
                     </h2>
 
@@ -438,7 +437,7 @@ export default function ContactPage() {
                         <div>
                         <label
                             htmlFor="name"
-                            className="mb-2 block text-sm font-bold text-primary-blue-dark"
+                            className="mb-2 block text-sm font-bold text-[#0B1F44]"
                         >
                             Full Name *
                         </label>
@@ -451,14 +450,14 @@ export default function ContactPage() {
                             value={formData.name}
                             onChange={handleChange}
                             placeholder="Enter your name"
-                            className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-primary-blue-dark outline-none transition placeholder:text-slate-400 focus:border-primary-red"
+                            className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-[#0B1F44] outline-none transition placeholder:text-slate-400 focus:border-[#D4A017]"
                         />
                         </div>
 
                         <div>
                         <label
                             htmlFor="phone"
-                            className="mb-2 block text-sm font-bold text-primary-blue-dark"
+                            className="mb-2 block text-sm font-bold text-[#0B1F44]"
                         >
                             Phone Number *
                         </label>
@@ -471,7 +470,7 @@ export default function ContactPage() {
                             value={formData.phone}
                             onChange={handleChange}
                             placeholder="Enter your phone number"
-                            className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-primary-blue-dark outline-none transition placeholder:text-slate-400 focus:border-primary-red"
+                            className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-[#0B1F44] outline-none transition placeholder:text-slate-400 focus:border-[#D4A017]"
                         />
                         </div>
                     </div>
@@ -480,7 +479,7 @@ export default function ContactPage() {
                     <div>
                         <label
                         htmlFor="email"
-                        className="mb-2 block text-sm font-bold text-primary-blue-dark"
+                        className="mb-2 block text-sm font-bold text-[#0B1F44]"
                         >
                         Email Address *
                         </label>
@@ -493,7 +492,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="Enter your email address"
-                        className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-primary-blue-dark outline-none transition placeholder:text-slate-400 focus:border-primary-red"
+                        className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-[#0B1F44] outline-none transition placeholder:text-slate-400 focus:border-[#D4A017]"
                         />
                     </div>
 
@@ -501,7 +500,7 @@ export default function ContactPage() {
                     <div>
                         <label
                         htmlFor="subject"
-                        className="mb-2 block text-sm font-bold text-primary-blue-dark"
+                        className="mb-2 block text-sm font-bold text-[#0B1F44]"
                         >
                         Enquiry Type *
                         </label>
@@ -512,7 +511,7 @@ export default function ContactPage() {
                         required
                         value={formData.subject}
                         onChange={handleChange}
-                        className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-primary-blue-dark outline-none transition focus:border-primary-red"
+                        className="w-full border border-slate-200 bg-white px-4 py-3.5 text-sm text-[#0B1F44] outline-none transition focus:border-[#D4A017]"
                         >
                         <option value="">
                             Select enquiry type
@@ -544,7 +543,7 @@ export default function ContactPage() {
                     <div>
                         <label
                         htmlFor="message"
-                        className="mb-2 block text-sm font-bold text-primary-blue-dark"
+                        className="mb-2 block text-sm font-bold text-[#0B1F44]"
                         >
                         Your Message *
                         </label>
@@ -557,7 +556,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Tell us about your requirements..."
-                        className="w-full resize-none border border-slate-200 bg-white px-4 py-3.5 text-sm text-primary-blue-dark outline-none transition placeholder:text-slate-400 focus:border-primary-red"
+                        className="w-full resize-none border border-slate-200 bg-white px-4 py-3.5 text-sm text-[#0B1F44] outline-none transition placeholder:text-slate-400 focus:border-[#D4A017]"
                         />
                     </div>
 
@@ -565,7 +564,7 @@ export default function ContactPage() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="inline-flex w-full items-center justify-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.15em] text-[#0B1F44] transition hover:bg-primary-red-dark disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-3 bg-[#D4A017] px-7 py-4 text-sm font-bold tracking-[0.15em] text-[#0B1F44] transition hover:bg-[#B88917] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
                     >
                         {isSubmitting ? "SENDING..." : "SEND ENQUIRY"}
 
@@ -576,11 +575,11 @@ export default function ContactPage() {
                 ) : (
                 /* Success State */
                 <div className="flex min-h-[520px] flex-col items-center justify-center text-center">
-                    <div className="flex h-16 w-16 items-center justify-center bg-primary-red text-white">
+                    <div className="flex h-16 w-16 items-center justify-center bg-[#D4A017] text-white">
                     <CheckCircle2 size={32} />
                     </div>
 
-                    <h2 className="mt-7 text-3xl font-bold text-primary-blue-dark">
+                    <h2 className="mt-7 text-3xl font-bold text-[#0B1F44]">
                     Thank You!
                     </h2>
 
@@ -602,7 +601,7 @@ export default function ContactPage() {
                         message: "",
                         });
                     }}
-                    className="mt-8 border border-primary-blue-dark px-7 py-3.5 text-sm font-bold tracking-wide text-primary-blue-dark transition hover:bg-primary-blue-dark hover:text-white"
+                    className="mt-8 border border-[#0B1F44] px-7 py-3.5 text-sm font-bold tracking-wide text-[#0B1F44] transition hover:bg-[#0B1F44] hover:text-white"
                     >
                     SEND ANOTHER ENQUIRY
                     </button>
@@ -619,13 +618,13 @@ export default function ContactPage() {
         className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-28"
         >
         {/* Decorative Accent */}
-        <div className="absolute right-0 top-0 h-px w-40 bg-primary-red" />
+        <div className="absolute right-0 top-0 h-px w-40 bg-[#D4A017]" />
 
         <div className="container-custom relative z-10">
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
             
             {/* LEFT: LOCATION INFORMATION */}
-            <div className="relative overflow-hidden bg-primary-blue-dark p-8 md:p-12 lg:p-14">
+            <div className="relative overflow-hidden bg-[#0B1F44] p-8 md:p-12 lg:p-14">
                 {/* Decorative Elements */}
                 <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/5" />
 
@@ -634,9 +633,9 @@ export default function ContactPage() {
                 <div className="relative z-10">
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3">
-                    <span className="h-px w-12 bg-primary-red" />
+                    <span className="h-px w-12 bg-[#D4A017]" />
 
-                    <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
+                    <span className="text-xs font-bold tracking-[0.25em] text-[#D4A017]">
                     VISIT OUR OFFICE
                     </span>
                 </div>
@@ -659,7 +658,7 @@ export default function ContactPage() {
 
                 {/* Address */}
                 <div className="mt-10 flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-primary-red text-white">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[#D4A017] text-white">
                     <MapPinned size={23} />
                     </div>
 
@@ -671,30 +670,11 @@ export default function ContactPage() {
                     <p className="mt-2 max-w-sm text-sm leading-7 text-slate-300">
                         DEV ELEVATORS
                         <br />
-                        Bamandongri, Sector 19B,
+                        House No. 681, Office No. 02,
                         <br />
-                        Ulwe, Navi Mumbai,
+                        Neharu Tower, Near Bamandongri Railway Station,
                         <br />
-                        Maharashtra – 410206
-                    </p>
-                    </div>
-                </div>
-
-                {/* Office Hours */}
-                <div className="mt-8 flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 text-primary-red">
-                    <Clock3 size={22} />
-                    </div>
-
-                    <div>
-                    <h3 className="font-bold text-white">
-                        Working Hours
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-7 text-slate-300">
-                        Monday – Saturday
-                        <br />
-                        9:00 AM – 6:00 PM
+                        Ulwe, Navi Mumbai – 410206, Maharashtra, India
                     </p>
                     </div>
                 </div>
@@ -704,7 +684,7 @@ export default function ContactPage() {
                     href={siteConfig.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-10 inline-flex items-center gap-3 bg-primary-red px-7 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-primary-red-dark"
+                    className="mt-10 inline-flex items-center gap-3 bg-[#D4A017] px-7 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-[#B88917]"
                 >
                     GET DIRECTIONS
 
@@ -727,16 +707,16 @@ export default function ContactPage() {
                 {/* Map Label */}
                 <div className="absolute left-6 top-6 bg-white px-5 py-4 shadow-lg">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center bg-primary-blue-dark text-white">
+                    <div className="flex h-10 w-10 items-center justify-center bg-[#0B1F44] text-white">
                     <MapPin size={19} />
                     </div>
 
                     <div>
-                    <p className="text-xs font-bold tracking-[0.15em] text-primary-red">
+                    <p className="text-xs font-bold tracking-[0.15em] text-[#D4A017]">
                         DEV ELEVATORS
                     </p>
 
-                    <p className="mt-1 text-sm font-semibold text-primary-blue-dark">
+                    <p className="mt-1 text-sm font-semibold text-[#0B1F44]">
                         Office Location
                     </p>
                     </div>
@@ -751,31 +731,31 @@ export default function ContactPage() {
         {/* FINAL CONTACT SUPPORT CTA */}
         <section className="relative overflow-hidden bg-white py-20 lg:py-28">
         {/* Decorative Elements */}
-        <div className="absolute left-0 top-0 h-px w-40 bg-primary-red" />
+        <div className="absolute left-0 top-0 h-px w-40 bg-[#D4A017]" />
 
-        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-primary-blue-dark/5" />
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#0B1F44]/5" />
 
-        <div className="absolute -bottom-28 -left-28 h-72 w-72 rounded-full border border-primary-blue-dark/5" />
+        <div className="absolute -bottom-28 -left-28 h-72 w-72 rounded-full border border-[#0B1F44]/5" />
 
         <div className="container-custom relative z-10">
             <div className="relative overflow-hidden border border-slate-200 bg-[#F7F8FA] px-7 py-12 md:px-12 md:py-14 lg:px-16 lg:py-16">
             {/* Inner Decorative Accent */}
-            <div className="absolute right-0 top-0 h-1 w-32 bg-primary-red" />
+            <div className="absolute right-0 top-0 h-1 w-32 bg-[#D4A017]" />
 
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
                 {/* Left Content */}
                 <div>
                 {/* Eyebrow */}
                 <div className="flex items-center gap-3">
-                    <span className="h-px w-12 bg-primary-red" />
+                    <span className="h-px w-12 bg-[#D4A017]" />
 
-                    <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
+                    <span className="text-xs font-bold tracking-[0.25em] text-[#D4A017]">
                     WE&apos;RE HERE TO HELP
                     </span>
                 </div>
 
                 {/* Heading */}
-                <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
+                <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-tight text-[#0B1F44] md:text-5xl">
                     Need Quick Support?
                     <br />
 
@@ -792,8 +772,8 @@ export default function ContactPage() {
                 </p>
 
                 {/* Quick Support Note */}
-                <div className="mt-7 flex items-center gap-3 text-sm font-medium text-primary-blue-dark">
-                    <span className="h-2 w-2 bg-primary-red" />
+                <div className="mt-7 flex items-center gap-3 text-sm font-medium text-[#0B1F44]">
+                    <span className="h-2 w-2 bg-[#D4A017]" />
 
                     Prefer a faster response? Call or message us directly.
                 </div>
@@ -803,7 +783,7 @@ export default function ContactPage() {
                 <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
                 <a
                     href={`tel:${siteConfig.phoneRaw}`}
-                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-primary-red-dark"
+                    className="inline-flex min-w-[230px] items-center justify-center gap-3 bg-[#D4A017] px-8 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:bg-[#B88917]"
                 >
                     CALL OUR TEAM
 
@@ -814,7 +794,7 @@ export default function ContactPage() {
                     href={`https://wa.me/${siteConfig.whatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-w-[230px] items-center justify-center gap-3 border border-primary-blue-dark/20 bg-white px-8 py-4 text-sm font-bold tracking-[0.12em] text-primary-blue-dark transition hover:border-primary-red hover:text-primary-red"
+                    className="inline-flex min-w-[230px] items-center justify-center gap-3 border border-[#0B1F44]/20 bg-white px-8 py-4 text-sm font-bold tracking-[0.12em] text-[#0B1F44] transition hover:border-[#D4A017] hover:text-[#D4A017]"
                 >
                     WHATSAPP US
 
