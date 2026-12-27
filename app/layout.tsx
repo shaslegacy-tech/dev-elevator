@@ -11,8 +11,12 @@ import { siteConfig } from "@/data/site";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://develevator.vercel.app"
+).replace(/\/$/, "");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dev-elevator.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "DEV ELEVATORS | Lift Installation & Maintenance in Navi Mumbai",
     template: "%s | DEV ELEVATORS",
@@ -30,20 +34,33 @@ export const metadata: Metadata = {
     "lift renovation",
     "elevator AMC",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: siteConfig.name,
     title: "DEV ELEVATORS | Lift Contractors in Ulwe, Navi Mumbai",
     description: siteConfig.description,
-    url: "https://dev-elevator.vercel.app",
+    url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: "DEV ELEVATORS | Lift Contractors in Navi Mumbai",
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
