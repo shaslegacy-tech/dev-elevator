@@ -73,7 +73,7 @@ export default function WhyChooseSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-primary-blue/70 via-transparent to-transparent" />
 
               {/* Experience Card */}
-              <div className="absolute bottom-0 left-0 bg-[#D4A017] px-8 py-7 text-white">
+              <div className="absolute bottom-0 left-0 bg-[#D4A017] px-8 py-7 text-[#0B1F44]">
                 <p className="text-4xl font-extrabold">Lift</p>
 
                 <p className="mt-1 text-xs font-bold uppercase tracking-[0.25em] text-white/80">
@@ -138,7 +138,7 @@ export default function WhyChooseSection() {
             {/* CTA */}
             <Link
               href="/contact"
-              className="mt-8 inline-flex items-center gap-3 bg-[#D4A017] px-7 py-4 text-sm font-bold text-white transition duration-300 hover:bg-[#E6B93F]"
+              className="mt-8 inline-flex items-center gap-3 bg-[#D4A017] px-7 py-4 text-sm font-bold text-[#0B1F44] transition duration-300 hover:bg-[#E6B93F]"
             >
               Get a Free Consultation
 
