@@ -46,6 +46,29 @@ export default function Footer() {
             </div>
           </div>
         </div>
+        <div className="mt-12 border-t border-white/10 pt-7">
+          <h2 className="text-sm font-bold uppercase tracking-[.18em] text-[#E6B93F]">Follow Us</h2>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {[
+              { label: "Facebook", href: "https://www.facebook.com/" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/" },
+              { label: "Twitter", href: "https://twitter.com/" },
+              { label: "Instagram", href: "https://www.instagram.com/" },
+            ].map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-slate-300 transition hover:text-[#E6B93F]"
+                aria-label={`DEV ELEVATORS on ${social.label} (sample link)`}
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-slate-500">Sample social links — replace with DEV ELEVATORS’ official profile URLs when available.</p>
+        </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} DEV ELEVATORS. All rights reserved.</p>
           <p>Ulwe, Navi Mumbai, Maharashtra</p>
