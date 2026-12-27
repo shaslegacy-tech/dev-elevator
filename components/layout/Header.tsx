@@ -296,146 +296,90 @@ export default function Header() {
         </div>
       </div>
 
-      {/* MOBILE MENU OVERLAY */}
+      {/* MOBILE MENU DRAWER */}
       {mobileMenuOpen && (
         <>
-          <div
-            className={`fixed inset-x-0 bottom-0 z-40 bg-slate-950/30 backdrop-blur-[1px] xl:hidden ${
-              scrolled
-                ? "top-[68px]"
-                : "top-[116px]"
-            }`}
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className={`fixed inset-x-0 bottom-0 z-40 bg-slate-950/45 backdrop-blur-[2px] 2xl:hidden ${scrolled ? "top-[68px]" : "top-[124px]"}`}
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          {/* MOBILE MENU */}
-          <div className="absolute left-0 top-full z-50 w-full border-b border-slate-200 bg-white shadow-[0_18px_40px_rgba(15,23,42,0.14)] xl:hidden">
-            <nav
-              className={`container-custom flex flex-col overflow-y-auto py-3 ${
-                scrolled
-                  ? "max-h-[calc(100vh-68px)]"
-                  : "max-h-[calc(100vh-116px)]"
-              }`}
-            >
+          <div
+            className={`fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white shadow-[0_20px_50px_rgba(7,22,47,0.18)] 2xl:hidden ${scrolled ? "top-[68px]" : "top-[124px]"}`}
+          >
+            <nav className="container-custom flex h-full flex-col overflow-y-auto overscroll-contain py-4">
+              <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-4">
+                <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#A97908]">MENU</span>
+                <span className="text-[10px] font-semibold tracking-[0.12em] text-slate-400">DEV ELEVATORS</span>
+              </div>
               {navLinks.map((link) => {
                 const active = isActive(link.href);
-
-                /* MOBILE PRODUCTS ACCORDION */
                 if (link.dropdown) {
                   return (
-                    <div
-                      key={link.href}
-                      className="border-b border-slate-100"
-                    >
-                      {/* Products Toggle */}
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setMobileProductsOpen((previous) => !previous)
-                        }
-                        className={`flex w-full items-center justify-between py-4 text-left text-sm font-bold transition ${
-                          active
-                            ? "text-primary-red"
-                            : "text-slate-700 hover:text-primary-red"
-                        }`}
-                        aria-expanded={mobileProductsOpen}
-                      >
-                        {link.label}
-
-                        <ChevronDown
-                          size={18}
-                          className={`transition-transform duration-200 ${
-                            mobileProductsOpen
-                              ? "rotate-180 text-primary-red"
-                              : "text-slate-400"
-                          }`}
-                        />
-                      </button>
-
-                      {/* Expandable Products */}
-                      <div
-                        className={`grid transition-[grid-template-rows] duration-300 ${
-                          mobileProductsOpen
-                            ? "grid-rows-[1fr]"
-                            : "grid-rows-[0fr]"
-                        }`}
-                      >
-                        <div className="overflow-hidden">
-                          <div className="pb-4 pl-4">
-                            {/* View All */}
-                            <Link
-                              href="/products"
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="mb-2 flex items-center justify-between border-l-2 border-primary-red bg-slate-50 px-4 py-3 text-xs font-bold tracking-wide text-primary-blue-dark"
-                            >
-                              VIEW ALL PRODUCTS
-
-                              <span className="text-primary-red">
-                                →
-                              </span>
-                            </Link>
-
-                            {/* Product List */}
-                            <div className="space-y-1">
-                              {featuredProducts.map((product) => {
-                                const productActive =
-                                  pathname === `/products/${product.slug}`;
-
-                                return (
-                                  <Link
-                                    key={product.slug}
-                                    href={`/products/${product.slug}`}
-                                    onClick={() => {
-                                      setMobileMenuOpen(false);
-                                      setMobileProductsOpen(false);
-                                    }}
-                                    className={`flex items-center justify-between px-4 py-3 text-sm font-medium transition ${
-                                      productActive
-                                        ? "bg-slate-50 text-primary-red"
-                                        : "text-slate-600 hover:bg-slate-50 hover:text-primary-red"
-                                    }`}
-                                  >
-                                    <span>{product.title}</span>
-
-                                    <span className="text-base">
-                                      →
-                                    </span>
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        </div>
+                    <div key={link.href} className="border-b border-slate-100">
+                      <div className="flex items-center gap-3">
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={`flex-1 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}
+                        >
+                          {link.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setMobileProductsOpen((previous) => !previous)}
+                          aria-label="Toggle product submenu"
+                          aria-expanded={mobileProductsOpen}
+                          className="flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-amber-50 hover:text-[#A97908]"
+                        >
+                          <ChevronDown size={19} className={`transition-transform duration-200 ${mobileProductsOpen ? "rotate-180" : ""}`} />
+                        </button>
                       </div>
+                      {mobileProductsOpen && (
+                        <div className="mb-3 ml-3 border-l-2 border-[#D4A017] pl-3">
+                          <Link href="/products" onClick={() => setMobileMenuOpen(false)} className="block rounded-md bg-slate-50 px-4 py-3 text-xs font-extrabold tracking-wide text-[#0B1F44]">
+                            VIEW ALL PRODUCTS
+                          </Link>
+                          {featuredProducts.map((product) => (
+                            <Link
+                              key={product.slug}
+                              href={`/products/${product.slug}`}
+                              onClick={() => { setMobileMenuOpen(false); setMobileProductsOpen(false); }}
+                              className="block border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-600 transition hover:text-[#A97908]"
+                            >
+                              {product.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
                 }
-
-                /* NORMAL MOBILE LINKS */
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between border-b border-slate-100 py-4 text-sm font-bold transition ${
-                      active
-                        ? "text-primary-red"
-                        : "text-slate-700 hover:text-primary-red"
-                    }`}
+                    className={`flex items-center justify-between border-b border-slate-100 py-[17px] text-[14px] font-bold tracking-[0.045em] transition ${active ? "text-[#A97908]" : "text-slate-700 hover:text-[#A97908]"}`}
                   >
                     {link.label}
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-[#D4A017]" />}
                   </Link>
                 );
               })}
-
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="mt-5 flex h-12 items-center justify-center gap-2 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]"
+                className="mt-6 flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#D4A017] to-[#E6B93F] px-6 text-sm font-extrabold tracking-[0.08em] text-[#0B1F44] shadow-[0_8px_22px_rgba(212,160,23,0.22)] transition hover:-translate-y-0.5"
               >
                 <FileText size={18} />
                 GET A QUOTE
               </Link>
+              <div className="mt-auto pt-8 text-center text-[10px] font-semibold tracking-[0.12em] text-slate-400">
+                ELEVATING PEOPLE &amp; SPACES
+              </div>
             </nav>
           </div>
         </>
