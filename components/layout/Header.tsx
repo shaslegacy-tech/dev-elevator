@@ -14,9 +14,6 @@ import {
   X,
 } from "lucide-react";
 
-import {
-} from "react-icons/fa";
-
 import Logo from "@/components/shared/Logo";
 import { siteConfig } from "@/data/site";
 
@@ -112,7 +109,7 @@ export default function Header() {
           <div className="flex min-w-0 items-center gap-4 sm:gap-6">
             <a
               href={`tel:${siteConfig.phoneRaw}`}
-              className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-wide text-white/90 transition hover:text-[#E6B93F] sm:text-sm"
+              className="flex items-center gap-2 whitespace-nowrap text-xs font-semibold tracking-wide text-white/95 transition hover:text-[#E6B93F] sm:text-sm"
             >
               <Phone size={15} className="text-[#D4A017]" />
               <span>{siteConfig.phone}</span>
@@ -154,7 +151,7 @@ export default function Header() {
           <Logo />
 
           {/* Desktop Navigation */}
-          <nav className="ml-auto hidden h-full items-center xl:flex">
+          <nav className="ml-auto hidden h-full items-center 2xl:flex">
             <div className="flex h-full items-center gap-6 2xl:gap-7">
               {navLinks.map((link) => {
                 const active = isActive(link.href);
@@ -173,8 +170,8 @@ export default function Header() {
                         href={link.href}
                         className={`relative flex h-full items-center gap-1 whitespace-nowrap text-[13px] font-bold tracking-[0.02em] transition ${
                           active
-                            ? "text-primary-red"
-                            : "text-slate-700 hover:text-primary-red"
+                            ? "text-[#A97908]"
+                            : "text-slate-700 hover:text-[#A97908]"
                         }`}
                       >
                         {link.label}
@@ -280,7 +277,7 @@ export default function Header() {
           {/* Desktop CTA */}
           <Link
             href="/contact"
-            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[#D4A017] bg-[#D4A017] px-5 text-[11px] font-extrabold tracking-[0.1em] text-[#0B1F44] shadow-sm transition hover:bg-[#E6B93F] hover:shadow-lg 2xl:flex"
+            className="ml-1 hidden h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-[#D4A017] bg-[#D4A017] px-5 text-[11px] font-extrabold tracking-[0.1em] text-[#0B1F44] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#E6B93F] hover:shadow-lg 2xl:flex"
           >
             <FileText size={17} />
             GET A QUOTE
@@ -290,7 +287,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-[#E6E8EB] bg-white text-primary-blue transition hover:border-[#D4A017] hover:text-[#9A6E08] xl:hidden"
+            className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-primary-blue shadow-sm transition hover:border-[#D4A017] hover:text-[#9A6E08] 22xl:hidden"
             aria-label="Toggle navigation"
             aria-expanded={mobileMenuOpen}
           >
