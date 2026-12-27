@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Lift Maintenance, AMC & Renovation in Navi Mumbai",
+  description: "Enquire about elevator AMC, preventive maintenance, inspection, breakdown support, renovation and modernization from DEV ELEVATORS.",
+  alternates: { canonical: "/maintenance" },
+  openGraph: { title: "Lift Maintenance, AMC & Renovation in Navi Mumbai", description: "Enquire about elevator AMC, preventive maintenance, inspection, breakdown support, renovation and modernization from DEV ELEVATORS.", type: "website" },
+};
+
 import Image from "next/image";
 import Link from "next/link";
 import {
