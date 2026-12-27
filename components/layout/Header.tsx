@@ -7,7 +7,6 @@ import { featuredProducts } from "@/data/products";
 
 import {
   ChevronDown,
-  Clock3,
   FileText,
   Mail,
   Menu,
@@ -16,10 +15,6 @@ import {
 } from "lucide-react";
 
 import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaYoutube,
 } from "react-icons/fa";
 
 import Logo from "@/components/shared/Logo";
@@ -134,46 +129,8 @@ export default function Header() {
             </a>
           </div>
 
-          {/* Hours + Social */}
-          <div className="flex shrink-0 items-center gap-4 sm:gap-6">
-            <div className="hidden items-center gap-2 text-sm text-slate-200 lg:flex">
-              <Clock3 size={17} />
-              <span>{siteConfig.businessHours}</span>
-            </div>
-
-            <div className="flex items-center gap-3 sm:gap-4">
-              <a
-                href={siteConfig.socialLinks.facebook}
-                aria-label="Facebook"
-                className="text-slate-200 transition hover:text-primary-red"
-              >
-                <FaFacebookF size={14} />
-              </a>
-
-              <a
-                href={siteConfig.socialLinks.instagram}
-                aria-label="Instagram"
-                className="text-slate-200 transition hover:text-primary-red"
-              >
-                <FaInstagram size={15} />
-              </a>
-
-              <a
-                href={siteConfig.socialLinks.linkedin}
-                aria-label="LinkedIn"
-                className="text-slate-200 transition hover:text-primary-red"
-              >
-                <FaLinkedinIn size={15} />
-              </a>
-
-              <a
-                href={siteConfig.socialLinks.youtube}
-                aria-label="YouTube"
-                className="hidden text-slate-200 transition hover:text-primary-red sm:block"
-              >
-                <FaYoutube size={15} />
-              </a>
-            </div>
+          <div className="hidden items-center gap-2 text-xs font-semibold tracking-wide text-primary-red sm:flex">
+            {siteConfig.serviceStrip}
           </div>
         </div>
       </div>
