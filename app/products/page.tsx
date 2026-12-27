@@ -132,7 +132,7 @@ export default function ProductsPage() {
 
                     {/* Description */}
                     <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
-                    Every building has different mobility requirements. Dev Elevator
+                    Every building has different mobility requirements. DEV ELEVATORS
                     provides reliable elevator solutions designed to meet the needs of
                     residential, commercial, healthcare and industrial spaces.
                     </p>
@@ -358,7 +358,7 @@ export default function ProductsPage() {
 
                 <div className="lg:pb-2">
                     <p className="max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-                    Every Dev Elevator solution is designed with a focus on safety,
+                    Every DEV ELEVATORS solution is designed with a focus on safety,
                     performance, comfort and long-term reliability. We combine dependable
                     engineering with practical solutions for modern buildings.
                     </p>
@@ -491,7 +491,7 @@ export default function ProductsPage() {
                         </p>
 
                         <p className="mt-5 max-w-2xl text-base leading-8 text-slate-400">
-                        Dev Elevator combines quality products, technical expertise and
+                        DEV ELEVATORS combines quality products, technical expertise and
                         responsive support to deliver vertical mobility solutions tailored
                         to your building&apos;s requirements.
                         </p>
@@ -670,7 +670,7 @@ export default function ProductsPage() {
                     <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
                         <Link
                         href="/contact"
-                        className="inline-flex min-h-14 items-center justify-center bg-primary-red px-8 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700"
+                        className="inline-flex min-h-14 items-center justify-center bg-primary-red px-8 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-[#B8860B]"
                         >
                         Get a Quote
                         </Link>
