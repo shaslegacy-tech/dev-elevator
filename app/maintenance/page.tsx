@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Activity,
+  ArrowRight,
   Check,
   CheckCircle2,
   ChevronRight,
@@ -11,580 +12,147 @@ import {
   Settings,
   Zap,
 } from "lucide-react";
+import { siteConfig } from "@/data/site";
+
+const maintenanceServices = [
+  { title: "Routine Maintenance", description: "Scheduled servicing and regular inspections to support smooth and dependable elevator operation.", icon: Wrench },
+  { title: "Safety Inspections", description: "Professional checks focused on safe operation and identifying potential service requirements.", icon: ShieldCheck },
+  { title: "Preventive Maintenance", description: "Planned maintenance to help identify potential issues before they affect elevator performance.", icon: Settings },
+  { title: "Breakdown Support", description: "Technical assistance for unexpected issues, subject to service arrangements and availability.", icon: Zap },
+  { title: "Component Support", description: "Inspection and support for essential elevator components and replacement requirements.", icon: ClipboardCheck },
+  { title: "Performance Checks", description: "Periodic attention to elevator operation and service requirements.", icon: Activity },
+];
+
+const amcPlans = [
+  { name: "Basic AMC", description: "Essential maintenance support for regular elevator servicing and routine operational checks.", features: ["Scheduled maintenance visits", "Routine elevator inspections", "Basic performance checks", "Standard service support"] },
+  { name: "Standard AMC", description: "A maintenance option with preventive servicing and additional support requirements.", features: ["Basic AMC features", "Preventive maintenance checks", "Service support as agreed", "Detailed performance inspection", "Planned maintenance scheduling"], recommended: true },
+  { name: "Comprehensive AMC", description: "Broader maintenance coverage for buildings requiring an expanded service arrangement.", features: ["Comprehensive maintenance scope", "Preventive servicing", "Breakdown support as agreed", "System condition checks", "Maintenance assistance"] },
+];
+
+const maintenanceBenefits = [
+  { title: "Planned Servicing", description: "A structured approach to routine inspection and maintenance." },
+  { title: "Preventive Attention", description: "Checks intended to identify potential service needs early." },
+  { title: "Technical Assistance", description: "Support for maintenance questions and elevator service requirements." },
+  { title: "Lifecycle Focus", description: "Ongoing care intended to support dependable equipment operation." },
+];
 
 export default function MaintenancePage() {
-    const maintenanceServices = [
-  {
-    title: "Routine Maintenance",
-    description:
-      "Scheduled servicing and regular inspections designed to support smooth and dependable elevator operation.",
-    icon: Wrench,
-  },
-  {
-    title: "Safety Inspections",
-    description:
-      "Professional checks focused on helping maintain safe operation and identifying potential service requirements.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Preventive Maintenance",
-    description:
-      "Planned maintenance designed to help identify potential issues before they affect elevator performance.",
-    icon: Settings,
-  },
-  {
-    title: "Breakdown Support",
-    description:
-      "Responsive technical support for unexpected issues to help restore reliable elevator operation.",
-    icon: Zap,
-  },
-  {
-    title: "Component Support",
-    description:
-      "Inspection and support for essential elevator components to help maintain dependable system performance.",
-    icon: ClipboardCheck,
-  },
-  {
-    title: "Performance Monitoring",
-    description:
-      "Ongoing attention to elevator performance and service requirements for long-term operational reliability.",
-    icon: Activity,
-  },
-];
-const amcPlans = [
-  {
-    name: "Basic AMC",
-    description:
-      "Essential maintenance support designed for regular elevator servicing and routine operational checks.",
-    features: [
-      "Scheduled maintenance visits",
-      "Routine elevator inspections",
-      "Basic performance checks",
-      "Standard service support",
-    ],
-  },
-  {
-    name: "Standard AMC",
-    description:
-      "A balanced maintenance plan with preventive servicing and enhanced support for dependable performance.",
-    features: [
-      "Everything in Basic AMC",
-      "Preventive maintenance checks",
-      "Priority service support",
-      "Detailed performance inspection",
-      "Planned maintenance scheduling",
-    ],
-    recommended: true,
-  },
-  {
-    name: "Comprehensive AMC",
-    description:
-      "Complete maintenance support designed for businesses and buildings requiring broader service coverage.",
-    features: [
-      "Comprehensive maintenance coverage",
-      "Advanced preventive servicing",
-      "Priority breakdown support",
-      "Enhanced system monitoring",
-      "Dedicated maintenance assistance",
-    ],
-  },
-];
-const maintenanceBenefits = [
-  {
-    title: "Experienced Service Team",
-    description:
-      "Professional technicians focused on reliable inspection, servicing and maintenance support.",
-  },
-  {
-    title: "Preventive Service Approach",
-    description:
-      "Regular checks designed to help identify potential issues before they affect performance.",
-  },
-  {
-    title: "Reliable Technical Support",
-    description:
-      "Responsive maintenance assistance focused on supporting safe and dependable elevator operation.",
-  },
-  {
-    title: "Long-Term Performance Focus",
-    description:
-      "Planned servicing and ongoing attention designed to support long-term equipment reliability.",
-  },
-];
+  const whatsapp = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent("Hello DEV ELEVATORS, I would like to enquire about elevator maintenance and AMC services.")}`;
+
   return (
-    <main>
-      {/* PAGE HERO */}
-      <section className="relative min-h-[500px] overflow-hidden">
-        {/* Background Image */}
-        <Image
-          src="/images/maintenance/maintenance-hero.png"
-          alt="Elevator maintenance and service"
-          fill
-          priority
-          className="object-cover"
-        />
-
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-primary-blue-dark/85" />
-
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary-blue-dark via-primary-blue-dark/85 to-primary-blue-dark/40" />
-
-        {/* Decorative Accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-40 bg-primary-red" />
-
-        {/* Content */}
-        <div className="container-custom relative z-10 flex min-h-[500px] flex-col justify-center py-24">
-          {/* Breadcrumb */}
-          <div className="mb-12 flex items-center gap-2 text-sm">
-            <Link
-              href="/"
-              className="font-medium text-slate-300 transition hover:text-white"
-            >
-              Home
-            </Link>
-
-            <ChevronRight
-              size={16}
-              className="text-slate-500"
-            />
-
-            <span className="text-primary-red">
-              Maintenance & AMC
-            </span>
+    <main className="bg-white">
+      <section className="relative isolate flex min-h-[420px] items-center overflow-hidden bg-[#07162F] sm:min-h-[500px]">
+        <Image src="/images/maintenance/maintenance-hero.png" alt="Elevator maintenance and service" fill priority sizes="100vw" className="object-cover object-center" />
+        <div className="absolute inset-0 bg-[#07162F]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07162F] via-[#07162F]/90 to-[#07162F]/35" />
+        <div className="container-custom relative z-10 py-20 sm:py-24">
+          <div className="mb-9 flex items-center gap-2 text-xs font-semibold text-slate-300">
+            <Link href="/" className="transition hover:text-[#E6B93F]">Home</Link>
+            <ChevronRight size={14} />
+            <span className="text-[#E6B93F]">Maintenance &amp; AMC</span>
           </div>
-
-          <div className="grid gap-12 lg:grid-cols-[1fr_360px] lg:items-end">
-            {/* Left Content */}
+          <div className="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-end">
             <div>
-              {/* Eyebrow */}
-              <div className="flex items-center gap-3">
-                <span className="h-px w-12 bg-primary-red" />
-
-                <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                  RELIABLE SERVICE. CONTINUOUS PERFORMANCE.
-                </span>
+              <div className="flex items-center gap-3"><span className="h-px w-12 bg-[#D4A017]" /><p className="text-xs font-extrabold tracking-[0.2em] text-[#E6B93F]">MAINTENANCE &amp; AMC SERVICES</p></div>
+              <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">Keep Your Elevators <span className="text-[#E6B93F]">Moving Smoothly.</span></h1>
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-slate-200 sm:text-lg sm:leading-8">Maintenance, inspection and AMC options to support the dependable operation of your elevator systems.</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:-translate-y-0.5 hover:bg-[#E6B93F]">Request AMC Enquiry <ArrowRight size={18} /></Link>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center border border-white/35 px-6 text-sm font-bold text-white transition hover:border-[#E6B93F] hover:text-[#E6B93F]">WhatsApp Us</a>
               </div>
-
-              {/* Heading */}
-              <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
-                Keeping Your Elevators
-                <br />
-
-                <span className="text-slate-300">
-                  Moving Safely. Every Day.
-                </span>
-              </h1>
-
-              {/* Description */}
-              <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                Professional elevator maintenance and AMC services designed
-                to support safe operation, reliable performance and
-                long-term equipment life.
-              </p>
             </div>
+            <div className="border border-white/15 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#D4A017] text-[#0B1F44]"><ShieldCheck size={24} /></div>
+              <h2 className="mt-5 text-xl font-extrabold text-white">Care for Your Lift Systems</h2>
+              <p className="mt-3 text-sm leading-7 text-slate-300">Discuss the condition, usage and maintenance needs of your elevator with our team.</p>
+              <div className="mt-6 h-px bg-white/15" />
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-[#E6B93F]">Installation • Renovation • Maintenance</p>
+            </div>
+          </div>
+        </div>
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#A9790A] via-[#F3D47B] to-[#A9790A]" />
+      </section>
 
-            {/* Trust Card */}
-            <div className="border border-white/10 bg-white/[0.06] p-7 backdrop-blur-sm md:p-8">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-primary-red text-white">
-                  <ShieldCheck size={24} />
-                </div>
+      <section className="bg-[#F7F8FA] py-16 sm:py-20 lg:py-24">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3"><span className="h-px w-12 bg-[#D4A017]" /><p className="text-xs font-extrabold tracking-[0.2em] text-[#9A6E08]">OUR MAINTENANCE SERVICES</p></div>
+            <h2 className="mt-5 text-3xl font-extrabold leading-[1.12] text-[#0B1F44] sm:text-4xl lg:text-5xl">Reliable Care for <span className="text-[#9A6E08]">Every Stage.</span></h2>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">Explore maintenance services for different elevator systems and operating requirements.</p>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+            {maintenanceServices.map(({ title, description, icon: Icon }, index) => (
+              <article key={title} className="group border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D4A017]/60 hover:shadow-[0_16px_34px_rgba(11,31,68,.08)] sm:p-8">
+                <div className="flex h-12 w-12 items-center justify-center rounded-md bg-[#0B1F44] text-[#E6B93F] transition group-hover:bg-[#D4A017] group-hover:text-[#0B1F44]"><Icon size={23} /></div>
+                <p className="mt-6 text-xs font-extrabold tracking-[0.16em] text-[#B88917]">0{index + 1}</p>
+                <h3 className="mt-2 text-xl font-extrabold text-[#0B1F44]">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-[#647084]">{description}</p>
+                <div className="mt-7 h-1 w-9 bg-[#D4A017] transition-all group-hover:w-16" />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div>
-                  <h2 className="text-xl font-bold text-white">
-                    Reliable AMC Support
-                  </h2>
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="container-custom">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold tracking-[0.2em] text-[#9A6E08]">ANNUAL MAINTENANCE CONTRACTS</p>
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-[#0B1F44] sm:text-4xl lg:text-5xl">AMC Options to Discuss.</h2>
+            <p className="mt-5 text-sm leading-7 text-[#596273] sm:text-base sm:leading-8">Maintenance scope, visit frequency, parts coverage and response arrangements should be confirmed in the service agreement for your elevator.</p>
+          </div>
+          <div className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-3 lg:items-stretch">
+            {amcPlans.map((plan) => (
+              <article key={plan.name} className={`relative flex flex-col border p-7 transition duration-300 sm:p-8 ${plan.recommended ? "border-[#D4A017] bg-[#0B1F44] shadow-[0_18px_42px_rgba(11,31,68,.16)] lg:-translate-y-2" : "border-slate-200 bg-white hover:-translate-y-1 hover:border-[#D4A017]/60 hover:shadow-lg"}`}>
+                {plan.recommended && <span className="absolute right-5 top-5 rounded-sm bg-[#D4A017] px-3 py-2 text-[10px] font-extrabold tracking-[0.14em] text-[#0B1F44]">POPULAR OPTION</span>}
+                <div className={`flex h-12 w-12 items-center justify-center rounded-md text-sm font-extrabold ${plan.recommended ? "bg-white/10 text-[#E6B93F]" : "bg-[#0B1F44] text-[#E6B93F]"}`}>AMC</div>
+                <h3 className={`mt-6 text-2xl font-extrabold ${plan.recommended ? "text-white" : "text-[#0B1F44]"}`}>{plan.name}</h3>
+                <p className={`mt-3 min-h-[72px] text-sm leading-7 ${plan.recommended ? "text-slate-300" : "text-[#647084]"}`}>{plan.description}</p>
+                <div className={`my-6 h-px ${plan.recommended ? "bg-white/15" : "bg-slate-200"}`} />
+                <ul className="space-y-4">
+                  {plan.features.map((feature) => <li key={feature} className="flex items-start gap-3"><Check size={17} className="mt-0.5 shrink-0 text-[#C99A20]" /><span className={`text-sm leading-6 ${plan.recommended ? "text-slate-200" : "text-[#596273]"}`}>{feature}</span></li>)}
+                </ul>
+                <Link href="/contact" className={`mt-auto inline-flex min-h-12 items-center justify-center gap-2 px-5 pt-4 text-xs font-extrabold uppercase tracking-[0.12em] transition ${plan.recommended ? "mt-8 bg-[#D4A017] text-[#0B1F44] hover:bg-[#E6B93F]" : "mt-8 border border-[#0B1F44]/20 text-[#0B1F44] hover:bg-[#0B1F44] hover:text-white"}`}>Enquire About This Plan <ArrowRight size={16} /></Link>
+              </article>
+            ))}
+          </div>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-xs leading-6 text-slate-500">Plan names are indicative enquiry categories, not fixed packages or published prices. Final scope and commercial terms are subject to site assessment and written agreement.</p>
+        </div>
+      </section>
 
-                  <p className="mt-2 leading-7 text-slate-300">
-                    Planned maintenance support designed to help keep your
-                    elevator systems safe and dependable.
-                  </p>
-                </div>
-              </div>
-
-              <div className="my-6 h-px bg-white/10" />
-
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-white/15 text-primary-red">
-                  <Wrench size={23} />
-                </div>
-
-                <div>
-                  <h2 className="text-xl font-bold text-white">
-                    Expert Service
-                  </h2>
-
-                  <p className="mt-2 leading-7 text-slate-300">
-                    Professional support focused on inspection, servicing
-                    and consistent elevator performance.
-                  </p>
-                </div>
-              </div>
+      <section className="overflow-hidden bg-[#0B1F44] py-16 sm:py-20 lg:py-24">
+        <div className="container-custom grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <div className="flex items-center gap-3"><span className="h-px w-12 bg-[#D4A017]" /><p className="text-xs font-extrabold tracking-[0.2em] text-[#E6B93F]">WHY PLAN MAINTENANCE?</p></div>
+            <h2 className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">A Practical Approach to <span className="text-[#E6B93F]">Elevator Care.</span></h2>
+            <p className="mt-5 text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">Planned maintenance helps building owners keep track of service needs and make informed decisions about their elevator systems.</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {maintenanceBenefits.map((benefit) => <div key={benefit.title} className="border-t border-white/15 pt-5"><div className="flex items-center gap-3"><CheckCircle2 size={20} className="text-[#E6B93F]" /><h3 className="font-extrabold text-white">{benefit.title}</h3></div><p className="mt-3 text-sm leading-7 text-slate-400">{benefit.description}</p></div>)}
+            </div>
+          </div>
+          <div className="relative mx-2 sm:mx-3">
+            <div className="absolute -right-3 -top-3 h-full w-full border-r-2 border-t-2 border-[#D4A017] sm:-right-5 sm:-top-5 sm:border-r-4 sm:border-t-4" />
+            <div className="relative min-h-[340px] overflow-hidden rounded-lg bg-[#07162F] sm:min-h-[480px]">
+              <Image src="/images/maintenance/maintenance-hero.png" alt="Elevator service and maintenance" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07162F]/70 via-transparent to-transparent" />
+              <div className="absolute bottom-0 left-0 bg-[#D4A017] px-6 py-4 text-[#0B1F44]"><p className="text-lg font-extrabold">Maintenance Support</p><p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em]">For your elevator requirements</p></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MAINTENANCE SERVICES OVERVIEW */}
-    <section className="bg-[#F7F8FA] py-20 lg:py-28">
-    <div className="container-custom">
-        
-        {/* Section Heading */}
-        <div className="max-w-3xl">
-        <div className="flex items-center gap-4">
-            <span className="h-px w-12 bg-primary-red" />
-
-            <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
-            MAINTENANCE SERVICES
-            </span>
-        </div>
-
-        <h2 className="mt-6 text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-            Reliable Care for
-            <br />
-            Every Stage of Operation.
-        </h2>
-
-        <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-            Our maintenance services are designed to support safe operation,
-            dependable performance and long-term reliability across your
-            elevator system.
-        </p>
-        </div>
-
-        {/* Services Grid */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {maintenanceServices.map((service) => {
-            const Icon = service.icon;
-
-            return (
-            <div
-                key={service.title}
-                className="group border border-slate-200 bg-white p-8 transition duration-300 hover:-translate-y-1 hover:border-primary-red/40 hover:shadow-xl"
-            >
-                {/* Icon */}
-                <div className="flex h-14 w-14 items-center justify-center bg-primary-blue-dark text-white transition group-hover:bg-primary-red">
-                <Icon size={26} strokeWidth={1.8} />
-                </div>
-
-                {/* Title */}
-                <h3 className="mt-7 text-xl font-bold text-primary-blue-dark">
-                {service.title}
-                </h3>
-
-                {/* Description */}
-                <p className="mt-4 text-sm leading-7 text-slate-600">
-                {service.description}
-                </p>
-
-                {/* Bottom Accent */}
-                <div className="mt-7 h-px w-10 bg-primary-red transition-all duration-300 group-hover:w-16" />
+      <section className="bg-[#F7F8FA] py-14 sm:py-16">
+        <div className="container-custom">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <p className="text-xs font-extrabold tracking-[0.2em] text-[#9A6E08]">TALK TO OUR TEAM</p>
+              <h2 className="mt-3 text-2xl font-extrabold text-[#0B1F44] sm:text-3xl">Need maintenance or AMC support?</h2>
+              <p className="mt-3 text-sm leading-7 text-[#596273]">Share your elevator type, building location and service requirements to discuss a suitable maintenance arrangement.</p>
+              <p className="mt-4 text-xs font-bold tracking-wide text-slate-500">{siteConfig.phone} · {siteConfig.email}</p>
             </div>
-            );
-        })}
-        </div>
-    </div>
-    </section>
-
-    {/* AMC PLANS / SERVICE BENEFITS */}
-    <section className="bg-white py-20 lg:py-28">
-    <div className="container-custom">
-        {/* Section Heading */}
-        <div className="mx-auto max-w-3xl text-center">
-        <div className="flex items-center justify-center gap-4">
-            <span className="h-px w-12 bg-primary-red" />
-
-            <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
-            AMC PLANS
-            </span>
-
-            <span className="h-px w-12 bg-primary-red" />
-        </div>
-
-        <h2 className="mt-6 text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-            Flexible Maintenance Plans
-            <br />
-            for Reliable Performance.
-        </h2>
-
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-            Choose a maintenance plan designed to support your elevator system
-            with regular inspections, preventive servicing and dependable
-            technical support.
-        </p>
-        </div>
-
-        {/* AMC Plans */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-        {amcPlans.map((plan) => (
-            <div
-            key={plan.name}
-            className={`relative flex flex-col border p-8 transition duration-300 md:p-10 ${
-                plan.recommended
-                ? "border-primary-red bg-primary-blue-dark shadow-2xl lg:-translate-y-4"
-                : "border-slate-200 bg-white hover:-translate-y-2 hover:border-primary-red/40 hover:shadow-xl"
-            }`}
-            >
-            {/* Recommended Badge */}
-            {plan.recommended && (
-                <div className="absolute left-8 top-0 -translate-y-1/2 bg-primary-red px-5 py-2 text-xs font-bold tracking-[0.18em] text-white">
-                RECOMMENDED
-                </div>
-            )}
-
-            {/* Plan Number / Accent */}
-            <div
-                className={`flex h-12 w-12 items-center justify-center text-sm font-bold ${
-                plan.recommended
-                    ? "bg-primary-red text-white"
-                    : "bg-primary-blue-dark text-white"
-                }`}
-            >
-                AMC
-            </div>
-
-            {/* Plan Name */}
-            <h3
-                className={`mt-7 text-2xl font-bold ${
-                plan.recommended
-                    ? "text-white"
-                    : "text-primary-blue-dark"
-                }`}
-            >
-                {plan.name}
-            </h3>
-
-            {/* Description */}
-            <p
-                className={`mt-4 leading-7 ${
-                plan.recommended
-                    ? "text-slate-300"
-                    : "text-slate-600"
-                }`}
-            >
-                {plan.description}
-            </p>
-
-            {/* Divider */}
-            <div
-                className={`my-8 h-px ${
-                plan.recommended ? "bg-white/10" : "bg-slate-200"
-                }`}
-            />
-
-            {/* Features */}
-            <div className="space-y-4">
-                {plan.features.map((feature) => (
-                <div
-                    key={feature}
-                    className="flex items-start gap-3"
-                >
-                    <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-primary-red text-white">
-                    <Check size={13} strokeWidth={3} />
-                    </div>
-
-                    <span
-                    className={`text-sm leading-6 ${
-                        plan.recommended
-                        ? "text-slate-200"
-                        : "text-slate-600"
-                    }`}
-                    >
-                    {feature}
-                    </span>
-                </div>
-                ))}
-            </div>
-
-            {/* Bottom CTA */}
-            <div className="mt-auto pt-10">
-                <Link
-                href="/contact"
-                className={`inline-flex w-full items-center justify-center px-6 py-4 text-sm font-bold tracking-[0.12em] transition ${
-                    plan.recommended
-                    ? "bg-primary-red text-white hover:bg-red-700"
-                    : "border border-primary-blue-dark text-primary-blue-dark hover:bg-primary-blue-dark hover:text-white"
-                }`}
-                >
-                ENQUIRE NOW
-                </Link>
-            </div>
-            </div>
-        ))}
-        </div>
-    </div>
-    </section>
-
-    {/* WHY CHOOSE OUR MAINTENANCE SERVICE */}
-    <section className="relative overflow-hidden bg-primary-blue-dark py-20 lg:py-28">
-    {/* Decorative Elements */}
-    <div className="absolute right-0 top-0 h-72 w-72 rounded-full border border-white/5" />
-    <div className="absolute bottom-0 left-0 h-40 w-40 rounded-tr-full border border-white/5" />
-
-    <div className="container-custom relative z-10">
-        <div className="grid gap-14 lg:grid-cols-[1fr_0.95fr] lg:items-center lg:gap-20">
-        {/* LEFT CONTENT */}
-        <div>
-            {/* Eyebrow */}
-            <div className="flex items-center gap-4">
-            <span className="h-px w-12 bg-primary-red" />
-
-            <span className="text-xs font-bold tracking-[0.3em] text-primary-red">
-                WHY CHOOSE OUR SERVICE
-            </span>
-            </div>
-
-            {/* Heading */}
-            <h2 className="mt-6 text-4xl font-bold leading-tight text-white md:text-5xl">
-            Maintenance Support
-            <br />
-
-            <span className="text-slate-300">
-                You Can Depend On.
-            </span>
-            </h2>
-
-            {/* Description */}
-            <p className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-            Our maintenance approach is focused on helping keep your elevator
-            system operating safely, efficiently and reliably through planned
-            servicing and professional technical support.
-            </p>
-
-            {/* Benefits */}
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {maintenanceBenefits.map((benefit) => (
-                <div
-                key={benefit.title}
-                className="border-t border-white/10 pt-6"
-                >
-                <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-primary-red text-white">
-                    <CheckCircle2 size={21} />
-                    </div>
-
-                    <div>
-                    <h3 className="text-lg font-bold text-white">
-                        {benefit.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-7 text-slate-400">
-                        {benefit.description}
-                    </p>
-                    </div>
-                </div>
-                </div>
-            ))}
-            </div>
-        </div>
-
-        {/* RIGHT IMAGE / VISUAL */}
-        <div className="relative">
-            {/* Image Frame */}
-            <div className="relative min-h-[520px] overflow-hidden border border-white/10">
-            <Image
-                src="/images/maintenance/maintenance-hero.png"
-                alt="Professional elevator maintenance service"
-                fill
-                className="object-cover"
-            />
-
-            {/* Image Overlay */}
-            <div className="absolute inset-0 bg-primary-blue-dark/30" />
-            </div>
-
-            {/* Floating Info Card */}
-            <div className="relative -mt-20 ml-auto mr-6 max-w-sm border border-white/10 bg-[#243B5A] p-7 shadow-2xl md:mr-10 md:p-8">
-            <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-primary-red text-white">
-                <Wrench size={26} />
-                </div>
-
-                <div>
-                <p className="text-xs font-bold tracking-[0.2em] text-primary-red">
-                    PROFESSIONAL CARE
-                </p>
-
-                <h3 className="mt-2 text-xl font-bold text-white">
-                    Reliable Service.
-                    <br />
-                    Better Performance.
-                </h3>
-                </div>
-            </div>
-
-            <div className="my-6 h-px bg-white/10" />
-
-            <p className="text-sm leading-7 text-slate-300">
-                Planned maintenance and professional support designed to help
-                maintain dependable elevator performance over time.
-            </p>
-            </div>
-        </div>
-        </div>
-    </div>
-    </section>
-
-          {/* MAINTENANCE ENQUIRY CTA */}
-      <section className="relative overflow-hidden bg-[#F7F8FA] py-20 lg:py-28">
-        {/* Decorative Background */}
-        <div className="absolute left-0 top-0 h-px w-40 bg-primary-red" />
-
-        <div className="absolute right-0 top-0 h-72 w-72 rounded-full border border-primary-blue-dark/5" />
-
-        <div className="absolute bottom-0 left-0 h-48 w-48 rounded-full border border-primary-blue-dark/5" />
-
-        <div className="container-custom relative z-10">
-          <div className="border border-slate-200 bg-white px-7 py-10 shadow-sm md:px-12 md:py-14 lg:px-16 lg:py-16">
-            <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
-              
-              {/* Left Content */}
-              <div>
-                {/* Eyebrow */}
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-12 bg-primary-red" />
-
-                  <span className="text-xs font-bold tracking-[0.25em] text-primary-red">
-                    MAINTENANCE SUPPORT
-                  </span>
-                </div>
-
-                {/* Heading */}
-                <h2 className="mt-6 max-w-3xl text-4xl font-bold leading-tight text-primary-blue-dark md:text-5xl">
-                  Keep Your Elevators Moving
-                  <br />
-
-                  <span className="text-slate-500">
-                    With Reliable AMC Support.
-                  </span>
-                </h2>
-
-                {/* Description */}
-                <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-                  Speak with our team to discuss your elevator maintenance
-                  requirements, service plans and AMC support. We&apos;ll help
-                  you find a reliable maintenance solution for your system.
-                </p>
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col gap-4 sm:flex-row lg:flex-col">
-                <Link
-                  href="/contact"
-                  className="inline-flex min-w-[220px] items-center justify-center bg-primary-red px-8 py-4 text-sm font-bold tracking-[0.15em] text-white transition hover:bg-red-700"
-                >
-                  GET A QUOTE
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex min-w-[220px] items-center justify-center border border-primary-blue-dark/20 px-8 py-4 text-sm font-bold tracking-[0.15em] text-primary-blue-dark transition hover:border-primary-red hover:text-primary-red"
-                >
-                  CONTACT US
-                </Link>
-              </div>
-
+            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-[#D4A017] px-6 text-sm font-extrabold text-[#0B1F44] transition hover:bg-[#E6B93F]">Request an Enquiry <ArrowRight size={17} /></Link>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-md border border-[#0B1F44]/20 px-6 text-sm font-bold text-[#0B1F44] transition hover:bg-[#0B1F44] hover:text-white">WhatsApp</a>
             </div>
           </div>
         </div>
